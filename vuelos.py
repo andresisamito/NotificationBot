@@ -6,6 +6,8 @@ from zoneinfo import ZoneInfo
 
 ORIGIN, DEST, ADULTS = "BCN", "CPH", 2
 TRIPS = [  # (ida, vuelta)
+    ("2027-01-28", "2027-01-31"),
+    ("2027-01-29", "2027-02-01"),
     ("2027-02-05", "2027-02-08"),
     ("2027-02-19", "2027-02-22"),
     ("2027-02-25", "2027-03-01"),
@@ -15,7 +17,7 @@ TARGET_TOTAL = 200       # presupuesto total para 2 personas
 MIN_CHANGE = 2           # € de diferencia mínima para avisar
 ACTOR = "scrape.badger~google-flights-scraper"
 BUDGET_USD = 4.6         # mismo tope de ciclo que check.py (la cuenta de Apify es compartida)
-DEFAULT_RUN_COST = 0.05  # 4 búsquedas x ~0,012 $; se recalcula con el coste real
+DEFAULT_RUN_COST = 0.075  # 6 búsquedas x ~0,012 $; se recalcula con el coste real
 MIN_INTERVAL_H, MAX_INTERVAL_H = 4, 24
 STATE_FILE = "state_vuelos.json"
 TZ = ZoneInfo("Europe/Madrid")
@@ -79,12 +81,37 @@ def search(out, ret):
         return json.load(r)
 
 
-def hhmm(v):
-    """Saca HH:MM de la salida del primer tramo, venga como texto o como objeto."""
-    if isinstance(v, dict):
-        v = v.get("time") or v.get("datetime") or v.get("date") or ""
-    m = re.search(r"(\d{1,2}:\d{2})", str(v or ""))
-    return m.group(1) if m else "?"
+def walk(obj, path=""):
+    """Recorre el JSON devolviendo (ruta, clave, valor) de cada hoja."""
+    if isinstance(obj, dict):
+        for k, v in obj.items():
+            yield from walk(v, f"{path}.{k}")
+    elif isinstance(obj, list):
+        for i, v in enumerate(obj):
+            yield from walk(v, f"{path}[{i}]")
+    else:
+        yield path, path.rsplit(".", 1)[-1], obj
+
+
+AIRLINE_KEY = re.compile(r"airline|carrier|operat|marketing", re.I)
+TIME_RE = re.compile(r"(?:T|\s|^)(\d{1,2}:\d{2})")
+
+
+def airline_of(item):
+    for path, key, v in walk(item):
+        if isinstance(v, str) and v and AIRLINE_KEY.search(path) and not re.search(r"logo|url|code|http", path + v, re.I):
+            return v.split(" · ")[0].strip()
+    return "?"
+
+
+def dep_of(item):
+    """Hora de salida del primer tramo: primera hora en una ruta con 'depart'."""
+    for path, key, v in walk(item):
+        if re.search(r"depart", path, re.I):
+            m = TIME_RE.search(str(v))
+            if m:
+                return m.group(1)
+    return "?"
 
 
 def parse(items):
@@ -100,9 +127,7 @@ def parse(items):
         segs = it.get("flights") or []
         if len(segs) > 1:
             continue
-        seg = segs[0] if segs else {}
-        airline = it.get("airline") or seg.get("airline") or "?"
-        out.append({"price": round(price), "airline": str(airline), "dep": hhmm(seg.get("departure"))})
+        out.append({"price": round(price), "airline": airline_of(it), "dep": dep_of(it)})
     return sorted(out, key=lambda x: x["price"])
 
 
@@ -114,6 +139,20 @@ def label(out, ret):
 def link(out, ret):
     q = f"Flights to {DEST} from {ORIGIN} on {out} through {ret} nonstop {ADULTS} adults"
     return "https://www.google.com/travel/flights?" + urllib.parse.urlencode({"q": q, "curr": "EUR", "hl": "es", "gl": "ES"})
+
+
+def ryanair_link(out, ret):
+    return "https://www.ryanair.com/es/es/trip/flights/select?" + urllib.parse.urlencode({
+        "adults": ADULTS, "teens": 0, "children": 0, "infants": 0, "dateOut": out, "dateIn": ret,
+        "isConnectedFlight": "false", "isReturn": "true", "discount": 0,
+        "originIata": ORIGIN, "destinationIata": DEST})
+
+
+def links(out, ret, airline):
+    a = [f"<a href=\"{html.escape(link(out, ret))}\">Google Flights</a>"]
+    if airline == "?" or "ryanair" in airline.lower():
+        a.append(f"<a href=\"{html.escape(ryanair_link(out, ret))}\">Ryanair</a>")
+    return " · ".join(a)
 
 
 def main():
@@ -148,35 +187,47 @@ def main():
         if now - datetime.fromisoformat(state["last_run"]) < timedelta(hours=interval_h - 0.25):
             print("Aun no toca."); return
 
-    seen, alerts, lines, errors, first_run = state["seen"], [], [], [], not state["seen"]
+    seen, alerts, rows, errors, first_run = state["seen"], [], [], [], not state["seen"]
     for out, ret in trips:
         key = f"{out}_{ret}"
         try:
-            opts = parse(search(out, ret))
+            raw = search(out, ret)
+            if raw and not state.get("sample"):
+                state["sample"] = json.dumps(raw[0], ensure_ascii=False)[:2000]
+            opts = parse(raw)
         except Exception as e:  # noqa
             errors.append(f"{label(out, ret)}: {e}")
             print(f"Error {key}: {e}", file=sys.stderr)
             continue
-        name = f"<a href=\"{html.escape(link(out, ret))}\">{label(out, ret)}</a>"
+        name = f"<b>{label(out, ret)}</b>"
         prev = seen.get(key)
         if not opts:
-            lines.append(f"{name} · sin vuelos directos")
+            rows.append((10**9, f"{name} · sin vuelos directos\n  {links(out, ret, '?')}"))
             if prev and prev.get("price") is not None:
-                alerts.append(f"<b>Sin directos disponibles</b> (antes {prev['price']} €)\n{name}")
+                alerts.append((0, f"<b>Sin directos disponibles</b> (antes {prev['price']} €)\n{name}"))
             seen[key] = {"price": None}
             continue
         best = opts[0]
         price = best["price"]
         cheapest = " / ".join(f"{o['airline']} {o['dep']} {o['price']} €" for o in opts[:3])
         flag = " · DENTRO DEL PRESUPUESTO" if price <= TARGET_TOTAL else ""
-        lines.append(f"{name} · <b>{price} €</b>{flag}\n  {html.escape(cheapest)}")
+        trend = ""
+        if prev and prev.get("price") is not None and price != prev["price"]:
+            trend = f" ({price - prev['price']:+d} € vs anterior)"
+        rows.append((price, f"{name} · <b>{price} €</b>{trend}{flag}\n  {html.escape(cheapest)}\n  "
+                            f"{links(out, ret, best['airline'])}"))
+        detail = (f"{name}\n{html.escape(best['airline'])} sale {best['dep']} · total 2 pers. ida y vuelta\n"
+                  f"{links(out, ret, best['airline'])}")
         if prev and prev.get("price") is not None and abs(price - prev["price"]) >= MIN_CHANGE:
             verb = "Bajó" if price < prev["price"] else "Subió"
-            alerts.append(f"<b>{verb}: {prev['price']} € → {price} €</b>{flag}\n{name}\n"
-                          f"{html.escape(best['airline'])} sale {best['dep']} · total 2 pers. ida y vuelta")
+            alerts.append((price, f"<b>{verb}: {prev['price']} € → {price} € ({price - prev['price']:+d} €)</b>{flag}\n{detail}"))
         elif prev and prev.get("price") is None:
-            alerts.append(f"<b>Vuelven a haber directos: {price} €</b>{flag}\n{name}")
+            alerts.append((price, f"<b>Vuelven a haber directos: {price} €</b>{flag}\n{detail}"))
+        elif prev is None and not first_run:
+            alerts.append((price, f"<b>Nueva fecha vigilada: {price} €</b>{flag}\n{detail}"))
         seen[key] = {"price": price, "airline": best["airline"], "dep": best["dep"]}
+    alerts = [a for _, a in sorted(alerts, key=lambda x: x[0])]
+    lines = [r for _, r in sorted(rows, key=lambda x: x[0])]
 
     if len(errors) == len(trips):
         notify_once(state, "scrape_error", "La búsqueda en Google Flights falló (Apify):\n" + html.escape("\n".join(errors)[-1200:]))
@@ -199,11 +250,12 @@ def main():
     parts = [f"{HEADER} · {now.astimezone(TZ):%d/%m %H:%M}"]
     if alerts:
         parts.append("\n\n".join(alerts))
-    parts.append(("Precios actuales" if not first_run else "Precios de partida") + " (total 2 pers.):\n" + "\n".join(lines))
+    parts.append(("Precios actuales" if not first_run else "Precios de partida") +
+                 " (total 2 pers., de menor a mayor):\n" + "\n".join(lines))
     if errors:
         parts.append("Fallaron: " + html.escape("; ".join(errors))[:500])
     nxt = now + timedelta(hours=interval_h)
-    parts.append(f"Aviso solo si el precio cambia ≥{MIN_CHANGE} €. Próxima búsqueda: ~{nxt.astimezone(TZ):%d/%m %H:%M} · "
+    parts.append(f"Aviso si el precio sube o baja ≥{MIN_CHANGE} €. Próxima búsqueda: ~{nxt.astimezone(TZ):%d/%m %H:%M} · "
                  f"Apify: {after:.2f} $ de {BUDGET_USD:.2f} $")
     telegram("\n\n".join(parts))
     print(f"{len(alerts)} avisos.")
