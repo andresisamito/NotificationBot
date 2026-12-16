@@ -1,0 +1,39 @@
+name: Alerta vuelos BCN-CPH
+
+on:
+  schedule:
+    - cron: "47 * * * *"   # cada hora; el script decide si toca según el presupuesto de Apify
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Buscar ahora sin esperar al intervalo"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+
+concurrency: vuelos
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Buscar y avisar
+        env:
+          APIFY_TOKEN: ${{ secrets.APIFY_TOKEN }}
+          TELEGRAM_TOKEN: ${{ secrets.TELEGRAM_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          FORCE: ${{ inputs.force }}
+        run: python vuelos.py
+      - name: Guardar estado
+        run: |
+          git config user.name "alerta-bot"
+          git config user.email "alerta-bot@users.noreply.github.com"
+          git add state_vuelos.json 2>/dev/null || true
+          git diff --cached --quiet || (git commit -m "estado vuelos" && git pull --rebase && git push)
