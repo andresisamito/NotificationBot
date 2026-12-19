@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-18T22:28:45.468644+00:00",
+ "last_run": "2026-12-19T07:02:40.033987+00:00",
  "seen": {
   "2027-02-05_2027-02-08": {
    "price": 238,
@@ -32,7 +32,7 @@
    "dep": "21:10"
   }
  },
- "run_cost": 0.0306,
+ "run_cost": 0.0323,
  "notified": {},
  "sample": "{\"record_type\": \"flight_offer\", \"result_group\": \"best\", \"departure_id\": \"BCN\", \"arrival_id\": \"CPH\", \"outbound_date\": \"2027-01-28\", \"return_date\": \"2027-01-31\", \"trip_type\": \"round_trip\", \"currency\": \"EUR\", \"legs\": [{\"departure_airport\": \"BCN\", \"departure_airport_name\": \"Aeropuerto Josep Tarradellas Barcelona-El Prat\", \"departure_time\": \"2027-01-28T19:10\", \"arrival_airport\": \"CPH\", \"arrival_airport_name\": \"Aeropuerto de Copenhague-Kastrup\", \"arrival_time\": \"2027-01-28T22:05\", \"duration_minutes\": 175, \"airline\": \"Scandinavian Airlines\", \"airline_logo\": null, \"flight_number\": \"SK 1586\", \"aircraft\": \"Airbus A320neo\", \"travel_class\": \"economy\", \"legroom\": \"74 cm\", \"extensions\": [\"Below average legroom (74 cm)\", \"In-seat USB outlet\"], \"overnight\": false, \"often_delayed_by_over_30_min\": false, \"plane_and_crew_by\": \"Sas Connect\", \"ticket_also_sold_by\": []}], \"layovers\": [], \"total_duration_minutes\": 175, \"price\": 290, \"price_type\": \"total\", \"booking_token\": \"CjRIamp2eXB2NXZLZThBQktHSndCRy0tLS0tLWxtYXIyOC1uMUFBQUFBR3NpWmFnR0hfcFlBEgZTSzE1ODYaCwjI4gEQAhoDRVVSOBxw+fIB\", \"booking_url\": \"https://www.google.com/travel/flights/search?tfs=CBwQAhpAEgoyMDI3LTAxLTI4IiAKA0JDThIKMjAyNy0wMS0yOBoDQ1BIKgJTSzIEMTU4NmoHCAESA0JDTnIHCAESA0NQSBoeEgoyMDI3LTAxLTMxagcIARIDQ1BIcgcIARIDQkNOQAFAAUgBcAGCAQsI____________AZgBAQ&hl=es&gl=es&curr=EUR\", \"selection_token\": \"CBwQAhpAEgoyMDI3LTAxLTI4IiAKA0JDThIKMjAyNy0wMS0yOBoDQ1BIKgJTSzIEMTU4NmoHCAESA0JDTnIHCAESA0NQSBoeEgoyMDI3LTAxLTMxagcIARIDQ1BIcgcIARIDQkNOQAFAAUgBcAGCAQsI____________AZgBAQ\", \"departure_token\": \"CBwQAhpAEgoyMDI3LTAxLTI4IiAKA0JDThIKMjAyNy0wMS0yOBoDQ1BIKgJTSzIEMTU4NmoHCAESA0JDTnIHCAESA0NQSBoeEgoyMDI3LTAxLTMxagcIARIDQ1BIcgcIARIDQkNOQAFAAUgBcAGCAQsI____________AZgBAQ\", \"carbon_emissions_grams\": 359000, \"carbon_emissions_diff_typical\": -60000, \"airline_logo\": null, \"extensions\": []}"
 }
