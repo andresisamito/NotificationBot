@@ -1,0 +1,382 @@
+{
+ "last_run": "2026-12-23T16:48:31.175115+00:00",
+ "seen": {
+  "56112f2c357dbdd9": {
+   "price": 115.0,
+   "title": "The North Face Parka Negra 550",
+   "last": "2026-12-23"
+  },
+  "e616f00f5cadf14c": {
+   "price": 85.0,
+   "title": "Parka The North Face Marron Talla M",
+   "last": "2026-12-23"
+  },
+  "273821a55490311b": {
+   "price": 59.0,
+   "title": "Parka The North Face Greenland gris plumas talla 8",
+   "last": "2026-12-23"
+  },
+  "4fd27df1900a9e43": {
+   "price": 47.0,
+   "title": "Chaqueta Invierno The North Face HyVent Negra S",
+   "last": "2026-12-23"
+  },
+  "1f8945efb26c7b2f": {
+   "price": 72.0,
+   "title": "Chaqueta Hombre The North Face Quest Insulated",
+   "last": "2026-12-23"
+  },
+  "2bef89448c279e01": {
+   "price": 115.0,
+   "title": "Chaqueta The North Face Quest Triclimate Hombre",
+   "last": "2026-12-23"
+  },
+  "d407c3897f21c9c6": {
+   "price": 85.0,
+   "title": "Chaqueta The North Face 3 en 1 Talla S",
+   "last": "2026-12-23"
+  },
+  "9fd9e893910a63a8": {
+   "price": 80.0,
+   "title": "Chaqueta The North Face Gotham marron, plumas,",
+   "last": "2026-12-23"
+  },
+  "8085b446d312a70b": {
+   "price": 126.0,
+   "title": "The North Face Parka Negro Poliéster Logo Hombre Talla L",
+   "last": "2026-12-23"
+  },
+  "71e62c77c28dc97e": {
+   "price": 75.0,
+   "title": "PLUMAS NORTH FACE. Talla XS. ACONCAGUA ORIGINAL",
+   "last": "2026-12-23"
+  },
+  "66665f2b878a9f54": {
+   "price": 70.0,
+   "title": "PLUMAS NORTH FACE. Talla XS. ORIGINAL PERFECTA",
+   "last": "2026-12-23"
+  },
+  "d094f6367befb8c6": {
+   "price": 85.0,
+   "title": "Parka The North Face Aconcagua",
+   "last": "2026-12-23"
+  },
+  "c4d4874dbd50f77c": {
+   "price": 99.0,
+   "title": "The North Face M Packable Shell Parka Hombre Sobretodo y gabardina Caqui Talla X",
+   "last": "2026-12-23"
+  },
+  "aff82d380bd7db6e": {
+   "price": 125.0,
+   "title": "Parka The North Face Himalayan Hombre Down",
+   "last": "2026-12-23"
+  },
+  "28bd4b3484f21a0d": {
+   "price": 130.0,
+   "title": "Columbia Hombre Parka Saltzman",
+   "last": "2026-12-23"
+  },
+  "18a86c177ad3b2bc": {
+   "price": 120.0,
+   "title": "Parka Columbia Interchange 3 en 1 XL sin estrenar.",
+   "last": "2026-12-23"
+  },
+  "3eac3c16ab19b709": {
+   "price": 115.0,
+   "title": "Columbia Marquam Peak Parka Hombre",
+   "last": "2026-12-23"
+  },
+  "7344c4fb2ea3524a": {
+   "price": 129.95,
+   "title": "Columbia Chaqueta Hombre Bugaboo III Fleece Interchange",
+   "last": "2026-12-23"
+  },
+  "cca4f511664b90e2": {
+   "price": 36.0,
+   "title": "Columbia Hombre Cloverdale Interchange Jacket",
+   "last": "2026-12-23"
+  },
+  "8be49f883e48a2f0": {
+   "price": 116.96,
+   "title": "Columbia Pouring Adventure Insulated Jacket Hombre Chaqueta outdoor",
+   "last": "2026-12-23"
+  },
+  "4bb5948ae3233303": {
+   "price": 65.6,
+   "title": "Chaqueta de esquí para hombre Columbia, impermeable y térmica para inv",
+   "last": "2026-12-23"
+  },
+  "6bc849bb7dd9ff73": {
+   "price": 55.0,
+   "title": "Chaqueta Columbia Interchange 3 en 1 Azul",
+   "last": "2026-12-23"
+  },
+  "b18e5bc2db829dc1": {
+   "price": 49.0,
+   "title": "Chaqueta Columbia Invierno Azul",
+   "last": "2026-12-23"
+  },
+  "677b5c97908f16de": {
+   "price": 38.0,
+   "title": "Chaqueta Columbia Titanium 3 en 1 XXL",
+   "last": "2026-12-23"
+  },
+  "bbd62763368bde21": {
+   "price": 64.0,
+   "title": "CHAQUETA TERMICA DESMONTABLE COLUMBIA VERTEX",
+   "last": "2026-12-23"
+  },
+  "199e554cbb33868e": {
+   "price": 81.67,
+   "title": "hombre Columbia Parka Pines Lake",
+   "last": "2026-12-23"
+  },
+  "092deabf6b0f954f": {
+   "price": 130.0,
+   "title": "Plumas Patagonia Granate Talla S Muy bien tratado",
+   "last": "2026-12-23"
+  },
+  "4671d36aa11cf1fd": {
+   "price": 105.0,
+   "title": "Chaqueta Hombre Patagonia Insulated Quandary",
+   "last": "2026-12-23"
+  },
+  "b5585dd6720f08b6": {
+   "price": 100.0,
+   "title": "Helly Hansen Active Long Winter Parka Hombre",
+   "last": "2026-12-23"
+  },
+  "f7efff7af95e9523": {
+   "price": 75.0,
+   "title": "Parka Impermeable Helly Hansen",
+   "last": "2026-12-23"
+  },
+  "7bac4c512fb3b0e6": {
+   "price": 84.0,
+   "title": "Helly Hansen Classic Parka Hombre",
+   "last": "2026-12-23"
+  },
+  "40e6b13532b51504": {
+   "price": 102.45,
+   "title": "Helly Hansen Mens Vtg 90s Waterproof Insulated Parka Teal Purple S",
+   "last": "2026-12-23"
+  },
+  "51fa6fd0649e8ddb": {
+   "price": 120.0,
+   "title": "Hombre Plumífero Helly Hansen Village Hybrid",
+   "last": "2026-12-23"
+  },
+  "b6553997e350cbe9": {
+   "price": 100.0,
+   "title": "Parka Helly Hansen Azul Marino",
+   "last": "2026-12-23"
+  },
+  "37c0286ea154394c": {
+   "price": 118.59,
+   "title": "Hombre Helly Hansen Chaqueta de Invierno Manchester",
+   "last": "2026-12-23"
+  },
+  "ec625079a8feff10": {
+   "price": 128.9,
+   "title": "Chaqueta Helly Hansen Crew Insulator 2.0 Hombre",
+   "last": "2026-12-23"
+  },
+  "d9e66338595ff102": {
+   "price": 59.0,
+   "title": "Parka Helly Hansen Azul y Roja",
+   "last": "2026-12-23"
+  },
+  "e03e3c55d424f0d2": {
+   "price": 129.0,
+   "title": "Chaqueta Helly Hansen Verglas Down 2.0 Hombre",
+   "last": "2026-12-23"
+  },
+  "cc71a8835b5debc1": {
+   "price": 130.0,
+   "title": "adidas Chaqueta Aislante Terrex Multi Climawarm Hombre",
+   "last": "2026-12-23"
+  },
+  "c05c9c08909a40b1": {
+   "price": 112.95,
+   "title": "adidas Terrex Multi Primaloft Hombre Chaqueta",
+   "last": "2026-12-23"
+  },
+  "ae474e3d5c997f99": {
+   "price": 79.99,
+   "title": "adidas Chaqueta Terrex Multi Essentials Climawarm Hombre Insulated",
+   "last": "2026-12-23"
+  },
+  "e60b4caf6dee96c9": {
+   "price": 124.65,
+   "title": "Hombre adidas Terrex Multi Down Chaqueta aislante",
+   "last": "2026-12-23"
+  },
+  "5192209678044509": {
+   "price": 84.0,
+   "title": "Hombre adidas Chaqueta de plumas Terrex Multi Essentials Climawarm Light",
+   "last": "2026-12-23"
+  },
+  "373f2a3e99991a96": {
+   "price": 85.37,
+   "title": "Chaqueta híbrida de senderismo adidas Terrex Xperior Primaloft Clima365 - tengrn",
+   "last": "2026-12-23"
+  },
+  "16605b4a249ac89b": {
+   "price": 119.95,
+   "title": "adidas Terrex Xperior Varilite Primaloft Hombre Chaqueta outdoor",
+   "last": "2026-12-23"
+  },
+  "3ebd1a8ef9d20c0c": {
+   "price": 51.0,
+   "title": "Parka Hombre adidas Utilitas",
+   "last": "2026-12-23"
+  },
+  "862ecb40ab45f4a7": {
+   "price": 130.0,
+   "title": "hombre adidas Chaqueta tiro26 Winter",
+   "last": "2026-12-23"
+  },
+  "78832df979982dba": {
+   "price": 80.0,
+   "title": "adidas Hombre Chaqueta BSC 3 Stripes Insulated",
+   "last": "2026-12-23"
+  },
+  "8200b42b3e7a59d6": {
+   "price": 128.0,
+   "title": "Chaqueta Aislante con capucha Terrex Multi Essentials Climaproof Hombre adidas",
+   "last": "2026-12-23"
+  },
+  "6d09778209e8e338": {
+   "price": 109.95,
+   "title": "adidas Parka Xploric Hombre",
+   "last": "2026-12-23"
+  },
+  "0057d4a5ac4e36d7": {
+   "price": 35.0,
+   "title": "Parka Carhartt Trapper Negra",
+   "last": "2026-12-23"
+  },
+  "18356f607c62a67a": {
+   "price": 40.0,
+   "title": "Carhartt Anchorage Parka S",
+   "last": "2026-12-23"
+  },
+  "c298caddeec7aeea": {
+   "price": 90.0,
+   "title": "Parka Carhartt Trapper Azul",
+   "last": "2026-12-23"
+  },
+  "c93fc822959f2a8f": {
+   "price": 99.0,
+   "title": "Parka Carhartt Wip Trapper Beige Talla M",
+   "last": "2026-12-23"
+  },
+  "53df7b478b82feaf": {
+   "price": 50.0,
+   "title": "Parka Carhartt Negra Talla M",
+   "last": "2026-12-23"
+  },
+  "4d26a743d16f532e": {
+   "price": 50.0,
+   "title": "Carhartt WIP Rigby Parka hombre Black",
+   "last": "2026-12-23"
+  },
+  "43adc0fc51e1cc42": {
+   "price": 60.0,
+   "title": "Parka Carhartt Hickman Marron",
+   "last": "2026-12-23"
+  },
+  "4f9056cea8ad3605": {
+   "price": 60.0,
+   "title": "Carhartt WIP Trapper Hombre Parka",
+   "last": "2026-12-23"
+  },
+  "abc59ccbda0eae44": {
+   "price": 74.0,
+   "title": "Carhartt Anchorage Parka - S/M",
+   "last": "2026-12-23"
+  },
+  "509ee01c8f7bf5a2": {
+   "price": 90.0,
+   "title": "Parka-Abrigo Carhartt Anchorage Negro, Talla XS",
+   "last": "2026-12-23"
+  },
+  "7ffeff6b4907a3ba": {
+   "price": 70.0,
+   "title": "Parka CARHARTT ANCHORAGE L",
+   "last": "2026-12-23"
+  },
+  "eae87ceefe0fd7d0": {
+   "price": 70.0,
+   "title": "Parka Carhartt Invierno. Lona y forrada",
+   "last": "2026-12-23"
+  },
+  "9592bf861d80bd20": {
+   "price": 75.0,
+   "title": "TRAPPER PARKA CARHARTT WIP",
+   "last": "2026-12-23"
+  },
+  "545060de53881bba": {
+   "price": 70.0,
+   "title": "Parka Carhartt WIP Beige Talla M",
+   "last": "2026-12-23"
+  },
+  "3da9f81e126221cd": {
+   "price": 65.0,
+   "title": "Parka Carhartt WIP Anchorage Gris",
+   "last": "2026-12-23"
+  },
+  "306d5b9a85ea1021": {
+   "price": 40.0,
+   "title": "Parka Carhartt Anchorage Gris Talla S",
+   "last": "2026-12-23"
+  },
+  "9915b4c80d20f1cb": {
+   "price": 85.0,
+   "title": "Chaqueta de invierno Carhartt",
+   "last": "2026-12-23"
+  },
+  "c1b54cd1e5c3479d": {
+   "price": 90.0,
+   "title": "Chaqueta Carhartt de Invierno",
+   "last": "2026-12-23"
+  },
+  "8881db6c065b57bc": {
+   "price": 100.0,
+   "title": "Chaqueta Invierno Carhartt Marron Talla L",
+   "last": "2026-12-23"
+  },
+  "15c8fdd90aa912b0": {
+   "price": 110.0,
+   "title": "Chaqueta Invierno Carhartt Azul Marino",
+   "last": "2026-12-23"
+  },
+  "55729afeb0d494c9": {
+   "price": 75.0,
+   "title": "Carhartt WIP Chaqueta de invierno green Hombre",
+   "last": "2026-12-23"
+  },
+  "b5ac8cb7901d7608": {
+   "price": 127.66,
+   "title": "Chaqueta Carhartt J97 Detroit, chaqueta de trabajo de lona verde musgo, abrigo d",
+   "last": "2026-12-23"
+  },
+  "6b1e00a7b31dacc0": {
+   "price": 75.0,
+   "title": "Chaqueta Carhartt Camuflaje Invierno",
+   "last": "2026-12-23"
+  },
+  "84fb1ac8133270c7": {
+   "price": 104.9,
+   "title": "Carhartt WIP Abrigo de invierno offwhite, Hombre, Talla: Large, Off/white",
+   "last": "2026-12-23"
+  },
+  "dc04c2a0c714ef49": {
+   "price": 125.9,
+   "title": "Carhartt WIP Chaqueta de invierno, Hombre, Talla: XXL, Light brown",
+   "last": "2026-12-23"
+  }
+ },
+ "notified": {},
+ "sample": "{\"position\": 1, \"rank\": 1, \"product_id\": \"6b1beaf13f32\", \"gpcid\": null, \"catalog_id\": null, \"image_docid\": \"14055154690288715807\", \"headline_offer_docid\": \"14055154690288715807\", \"mid\": null, \"title\": \"The North Face Parka Negra 550\", \"price\": {\"value\": 115, \"currency\": \"EUR\", \"extracted\": \"115,00 €\"}, \"extracted_price\": 115, \"old_price\": null, \"old_price_extracted\": null, \"on_sale\": false, \"tag\": null, \"rating\": null, \"reviews\": null, \"reviews_count\": null, \"source\": \"Wallapop\", \"source_icon\": null, \"thumbnail\": \"data:image/webp;base64,UklGRuwcAABXRUJQVlA4IOAcAABwhACdASrPAAcBPkEcjESioaEhI7PbKFAICWdsWYxa8Drb4BBJlz5D+YFYOdvUx/hfSq9PXqj503dX/Ws/i3TeVgP599vfEn9A8srmNxR/nH5h/b+yXuR/lONQg5epqBfm58UXVH8Gf9n3AP5n/Tv9Z6rf9XyDPqP/Y9gr+X/2v/T/cn9T3+l/4vQD+2f7f/x+43+wX/T/wHab/cf2eP2ACGHSRyWhKCgSeujKJ5LUbAMSHJGKc/9GqRk1JfhTv9C7jhBi3jixOPnKxrAMpB5HpOBxMULCd3lC6wQ1BN98BwdE+25o0GawfOPTEUSC5toxTYHKutG3CH50Fyc6Gq4/ljmDLq+3QcRuTKMgk0reA0SEfICeSX7jzrDD67a28CmcUe1L7VsQqeibS7wmMSIm6glfEsi/U3jbP+GyVJYoL2Zn2lpCF6lBQ5VXGnG/R1FUArifD5gZ07kN94Ra5LAwG735C8ZQE63mPi4JY5zDk3KVHhv9Qocrtmk0EVcTUCym7Rk2BcuENWv+6GaAnPrFjLXHBwfaiQf2txr2CPgDlXxEYr/jCJDZFWms/uut4FvskWi4ktsvJC+8US58YkKsADtRZU8f9rC9x2+NkFNIg7kGmV09X666T1ZuZU2OW05a7o0IYHkLQY6RvMoK7yCAp3IPkYN39RecaLRosg4lWBvtDiRJWM1DOEhLMJ1UENT8BcQ6dwfjedWXFRiLWdHQoByZf1I8SxOSwFBIecGWrIGO42ZNzjb/PT+kD3lxnjGJhoBkqxSff/uoIfHu336U0XpkpvPNsv8DI98RRVObSd0FWV8zmyhhehZ3gU0xwUW1PGogVv4Iq7u6uIt8A39Z7kM6hUhVyIEQcX5aDf01a3Pn30RfGk/NSD2wwinBnQxpEoV17HLi6SN5g+foZyl7mN+afrErUgT6t"
+}
