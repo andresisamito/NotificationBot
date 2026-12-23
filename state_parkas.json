@@ -1,22 +1,96 @@
 {
- "paso": 2,
- "fecha": "2026-12-23T20:44:31.876232+00:00",
+ "paso": 3,
+ "fecha": "2026-12-23T20:57:55.017067+00:00",
  "top": [
+  {
+   "tienda": "SportsShoes",
+   "marca": "adidas",
+   "nombre": "adidas Terrex Multi Insulated chaqueta de trekking para hombre",
+   "precio": 61.99,
+   "antes": 123.99,
+   "descuento": 50,
+   "frio": 0.8,
+   "agua": 0.5,
+   "capucha": false,
+   "talla_m": "sí",
+   "talla_fuente": "html",
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 69.3,
+   "url": "https://www.sportsshoes.com/es-es/product/adi19520/adidas-terrex-multi-insulated-chaqueta-de-trekking-para-hombre",
+   "texto": "cuando el pronostico anuncie clima frio cierra la cremallera de esta chaqueta de trekking de adidas y sal al aire libre con confianza. pvp 123 99 charcoal solid grey talla eu s m l xl anadir a la cesta proceder con el pago este producto no esta incluido en las promociones y descuentos de esta web. todos los impuestos y tasas estan incluidos en el precio para cualquier pedido enviado a la ue. procesamiento prioritario de pedidos unete codigo del producto adi19520 adidas terrex multi insulated cha"
+  },
+  {
+   "tienda": "Atmosfera Sport",
+   "marca": "The North Face",
+   "nombre": "Chaqueta de Snow The North Face Build Up Hombre Clay Gris",
+   "precio": 80.0,
+   "antes": 120.0,
+   "descuento": 33,
+   "frio": 1.0,
+   "agua": 1.0,
+   "capucha": true,
+   "talla_m": "sí",
+   "talla_fuente": "datos",
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 68.9,
+   "url": "https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris-119270.html",
+   "texto": "compra online chaqueta de snow the north face build up hombre clay gris en atmosfera sport con los mejores precios del mercado completa tu look valoraciones descripcion la chaqueta de snow the north face build up para hombre en color clay gris es una prenda esencial para quienes buscan aventura en la nieve. su corte holgado ofrece libertad de movimiento ideal para actividades al aire libre. esta fabricada con el innovador tejido impermeable y resistente al viento dryvent que garantiza proteccion"
+  },
   {
    "tienda": "Forum Sport",
    "marca": "Columbia",
    "nombre": "Columbia POWDER LITE II",
-   "precio": 90.29,
-   "antes": 149.99,
-   "descuento": 40,
+   "precio": 73.07,
+   "antes": 119.99,
+   "descuento": 39,
+   "frio": 0.8,
+   "agua": 0.5,
+   "capucha": true,
+   "talla_m": "sí",
+   "talla_fuente": "listado",
+   "min_30_dias": 71.39,
+   "ref": "2086964",
+   "puntos": 65.4,
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-powder-lite-ii-jacket-2086964-1001114773-p",
+   "texto": "el tacto es suave pero la estructura se nota firme desde el primer momento. la capa exterior con tratamiento repelente al agua y el forro termico marcan el caracter de la prenda. en la chaqueta outdoor hombre powder lite ii columbia aparece esa combinacion pensada para salir con frio y humedad ligera sin perder comodidad. el aislamiento de fibras sinteticas recicladas aporta abrigo ligero y mantiene el volumen incluso cuando hay mojado. ademas el forro termorreflectante ayuda a conservar el calo"
+  },
+  {
+   "tienda": "Forum Sport",
+   "marca": "Columbia",
+   "nombre": "Columbia INNER LIMITS II",
+   "precio": 76.99,
+   "antes": 109.99,
+   "descuento": 30,
    "frio": 0.8,
    "agua": 1.0,
    "capucha": true,
    "talla_m": "sí",
-   "talla_fuente": "html",
-   "min_30_dias": 85.04,
-   "puntos": 66.4,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-powder-lite-ii-hooded-jacket-2086944-1000995127-p"
+   "talla_fuente": "selector",
+   "min_30_dias": 76.99,
+   "ref": "1893991",
+   "puntos": 63.7,
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-inner-limits-ii-jacket-1893991-1000618619-p",
+   "texto": "la chaqueta columbia inner limits ii es impermeable y transpirable gracias a la membrana omni tech con sellado de costuras perfecta para las actividades outdoor y urbanas. esta chaqueta columbia inner limits ii de hombre incluye dobladillo punos y capucha ajustables ademas de un bolsillo interior de seguridad y dos laterales para guardarla cuando ya no sea necesaria usarla."
+  },
+  {
+   "tienda": "Forum Sport",
+   "marca": "Columbia",
+   "nombre": "Columbia BUCK MUTTE II",
+   "precio": 84.99,
+   "antes": 149.99,
+   "descuento": 43,
+   "frio": 0.8,
+   "agua": 0.5,
+   "capucha": true,
+   "talla_m": "sí",
+   "talla_fuente": "listado",
+   "min_30_dias": 79.99,
+   "ref": "2086882",
+   "puntos": 63.6,
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-3-buck-butte-ii-insulated-hooded-jacket-2086882-1000995126-p",
+   "texto": "la chaqueta acolchada columbia buck butte ii para hombre es perfecta tanto para aventuras en la montana como para paseos en el parque. disenada para mantenerte abrigado y seco esta prenda cuenta con una cintura y punos ajustables que te proporcionan un calor inigualable incluso en dias ventosos. ademas su tejido deperlante al agua y resistente a las manchas asegura que te mantengas limpio y seco gracias a una tecnologia de secado rapido que evita la absorcion de liquidos. esta chaqueta columbia "
   },
   {
    "tienda": "Forum Sport",
@@ -29,42 +103,30 @@
    "agua": 0.5,
    "capucha": true,
    "talla_m": "sí",
-   "talla_fuente": "html",
-   "min_30_dias": 86.39,
+   "talla_fuente": "listado",
+   "min_30_dias": 86.99,
+   "ref": "2086294",
    "puntos": 61.6,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-lake-22-ii-down-hooded-jacket-2086294-1001089467-p"
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-lake-22-ii-down-hooded-jacket-2086294-1001056700-p",
+   "texto": "la chaqueta con capucha columbia lake 22 ii ha sido fabricada con un exterior resistente al agua y un aislamiento con relleno de plumon 650 cuins plumon certificado rds para protegerte de las bajas temperaturas. incorpora la tecnologia omni shield la cual es repelente al agua y las manchas. la chaqueta con capucha columbia lake 22 ii incluye 2 bolsillos laterales con cremallera donde podras guardar tus pertenencias con total seguridad. elaborada sin pfa sustancias perfluoradas y polifluoradas pa"
   },
   {
-   "tienda": "Forum Sport",
+   "tienda": "Hardloop",
    "marca": "Columbia",
-   "nombre": "Columbia BUCK MUTTE II",
-   "precio": 84.99,
-   "antes": 149.99,
-   "descuento": 43,
-   "frio": 1.0,
-   "agua": 0.0,
-   "capucha": true,
+   "nombre": "Columbia Landroamer Shirt Jacket",
+   "precio": 70.9,
+   "antes": 129.9,
+   "descuento": 45,
+   "frio": 0.8,
+   "agua": 0.5,
+   "capucha": false,
    "talla_m": "sí",
-   "talla_fuente": "html",
-   "min_30_dias": 79.99,
-   "puntos": 60.1,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-3-buck-butte-ii-insulated-hooded-jacket-2086882-1000995126-p"
-  },
-  {
-   "tienda": "Forum Sport",
-   "marca": "Columbia",
-   "nombre": "Columbia BUCK BUTTE II",
-   "precio": 84.99,
-   "antes": 149.99,
-   "descuento": 43,
-   "frio": 1.0,
-   "agua": 0.0,
-   "capucha": true,
-   "talla_m": "sí",
-   "talla_fuente": "html",
-   "min_30_dias": 83.99,
-   "puntos": 60.1,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-buck-butte-ii-insulated-hooded-jacket-2086882-1001025308-p"
+   "talla_fuente": "selector",
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 61.3,
+   "url": "https://www.hardloop.es/producto/86377-columbia-landroamer-shirt-jacket-chaqueta-de-fibra-sintetica-hombre",
+   "texto": "33 4 85 21 31 84 pedir cita en una manana fresca ya sea que estes paseando por las calles animadas o escalando senderos empinados la landroamer shirt jacket de columbia se convierte en tu complice ideal. esta chaqueta camisa para hombre ingeniosa combina la elegancia urbana con una robustez practica. con su acabado repelente al agua te protege de los caprichos del clima como la llovizna o las salpicaduras inesperadas. un estilo clasico pero con una proteccion bien contemporanea buscas calor sin "
   },
   {
    "tienda": "Forum Sport",
@@ -77,10 +139,12 @@
    "agua": 1.0,
    "capucha": true,
    "talla_m": "sí",
-   "talla_fuente": "html",
+   "talla_fuente": "listado",
    "min_30_dias": 103.48,
+   "ref": "54484",
    "puntos": 59.9,
-   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-insulada-hombre-vancouver-ins-rain-jacket-54484-1001110693-p"
+   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-insulada-hombre-vancouver-ins-rain-jacket-54484-1001110693-p",
+   "texto": "la helly hansen vancouver ins rain es la evolucion de uno de los modelos veraniegos mas vendidos ahora con aislamiento para ofrecer calidez en los dias frios sin renunciar a la ligereza. equipada con tecnologia helly tech protection garantiza impermeabilidad transpirabilidad y proteccion frente al viento convirtiendola en una opcion ideal para el uso diario en la ciudad y para condiciones climaticas impredecibles. su diseno funcional incluye una capucha plegable y un dobladillo ajustable que se "
   },
   {
    "tienda": "Forum Sport",
@@ -93,11 +157,33 @@
    "agua": 0.5,
    "capucha": true,
    "talla_m": "sí",
-   "talla_fuente": "html",
+   "talla_fuente": "listado",
    "min_30_dias": 88.54,
+   "ref": "63450",
    "puntos": 59.1,
-   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-outdoor-hombre-sirdal-insulator-jacket-63450-1001110696-p"
+   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-outdoor-hombre-sirdal-insulator-jacket-63450-1001110696-p",
+   "texto": "chaqueta helly hansen sirdal muy versatil que puedes usar en multitud de actividades gracias a una combinacion de calidez y peso ligero que ofrece su aislamiento reciclado ecoloft air sr. incluye terminaciones elasticas en punos y capucha que mejoran el ajuste y amplios bolsillos interiores y exteriores con cremallera para todo lo que necesites. las caracteristicas tecnicas del tejido de la chaqueta helly hansen sirdal incluyen una cara exterior antidesgarro y resistente ademas de un tratamiento"
   },
+  {
+   "tienda": "SportsShoes",
+   "marca": "The North Face",
+   "nombre": "The North Face Stormgap Power Grid chaqueta con capucha para hombre",
+   "precio": 79.99,
+   "antes": 139.99,
+   "descuento": 43,
+   "frio": 0.8,
+   "agua": 0.0,
+   "capucha": true,
+   "talla_m": "sí",
+   "talla_fuente": "html",
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 58.3,
+   "url": "https://www.sportsshoes.com/es-es/product/tnf1556/the-north-face-stormgap-power-grid-chaqueta-con-capucha-para-hombre",
+   "texto": "la chaqueta con capucha stormgap power grid es una capa de alto rendimiento ligera compresible y con absorcion de la humedad. fabricada con tejido polartec power grid ofrece una capacidad de aislamiento impresionante en relacion con su peso y volumen."
+  }
+ ],
+ "siguientes": [
   {
    "tienda": "Forum Sport",
    "marca": "adidas",
@@ -109,26 +195,48 @@
    "agua": 0.5,
    "capucha": true,
    "talla_m": "sí",
-   "talla_fuente": "html",
+   "talla_fuente": "listado",
    "min_30_dias": 91.34,
+   "ref": "KG0019",
    "puntos": 58.3,
-   "url": "https://www.forumsport.com/es-es/adidas-chaqueta-outdoor-hombre-mt-down-ho-j-kg0019-1001102735-p"
+   "url": "https://www.forumsport.com/es-es/adidas-chaqueta-outdoor-hombre-mt-down-ho-j-kg0019-1001102735-p",
+   "texto": "una prenda pensada para rendir de verdad cuando baja la temperatura la chaqueta outdoor hombre terrex multi down adidas combina un corte corto con capucha y una construccion ligera que acompana el movimiento sin perder presencia. el cuerpo principal en poliester y el relleno del mismo material aportan una sensacion envolvente mientras el acabado repelente al agua ayuda a mantener la comodidad cuando el tiempo se complica. su enfoque es claro ofrecer abrigo practico para salir a caminar viajar o "
   },
   {
-   "tienda": "Forum Sport",
-   "marca": "Columbia",
-   "nombre": "Columbia INNER LIMITS INSULATED",
-   "precio": 107.09,
-   "antes": 169.99,
-   "descuento": 37,
+   "tienda": "SportsShoes",
+   "marca": "adidas",
+   "nombre": "adidas Terrex Xperior Primaloft Loose-Fill chaqueta con capucha para hombre",
+   "precio": 105.39,
+   "antes": 210.79,
+   "descuento": 50,
    "frio": 0.8,
-   "agua": 1.0,
+   "agua": 0.0,
    "capucha": true,
    "talla_m": "sí",
    "talla_fuente": "html",
-   "min_30_dias": 103.69,
-   "puntos": 56.7,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-inner-limits-insulated-jacket-2174214-1001107745-p"
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 53.2,
+   "url": "https://www.sportsshoes.com/es-es/product/adi19519/adidas-terrex-xperior-primaloft-loose-fill-chaqueta-con-capucha-para-hombre",
+   "texto": "adentrate en plena naturaleza con la chaqueta con capucha y aislamiento de relleno suelto terrex xperior primaloft loose fill disenada para excursionistas y amantes del aire libre que buscan calidez y comodidad fiables."
+  },
+  {
+   "tienda": "Barrabes",
+   "marca": "The North Face",
+   "nombre": "Chaqueta the north face Nuketo Synthetic Insulated Jacket",
+   "precio": 91.1,
+   "antes": 150.0,
+   "descuento": 39,
+   "frio": 0.8,
+   "agua": 0.5,
+   "capucha": false,
+   "talla_m": "sí",
+   "talla_fuente": "listado",
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 47.7,
+   "url": "https://www.barrabes.com/the-north-face-m-nuketo-synth-ins-jkt/product-604497",
+   "texto": "la chaqueta nuketo synthetic insulated jacket de the north face para hombre esta disenada para proporcionar proteccion termica y confort durante los dias frios. su diseno versatil resulta ideal para uso urbano viajes actividades al aire libre y excursiones de senderismo durante las estaciones de transicion. chaqueta the north face nuketo synthetic insulated jacket la chaqueta nuketo synthetic insulated jacket de the north face para hombre esta disenada para proporcionar proteccion termica y conf"
   },
   {
    "tienda": "Barrabes",
@@ -143,27 +251,29 @@
    "talla_m": "sí",
    "talla_fuente": "listado",
    "min_30_dias": null,
+   "ref": null,
    "puntos": 42.1,
-   "url": "https://www.barrabes.com/chaqueta-the-north-face-aconcagua-ho-jkt-stone-slab/product-604234"
+   "url": "https://www.barrabes.com/chaqueta-the-north-face-aconcagua-ho-jkt-stone-slab/product-604234",
+   "texto": "chaqueta con capucha y aislamiento sintetico. su tejido windwall reduce los efectos del viento frio y el acabado dwr protege de la humedad ligera. chaqueta the north face aconcagua ho jkt stone slab chaqueta con capucha y aislamiento sintetico. su tejido windwall reduce los efectos del viento frio y el acabado dwr protege de la humedad ligera. la chaqueta con capucha aconcagua esta disenada para ofrecer proteccion contra el viento y mantener el calor en condiciones frias. actualizada con aislami"
   },
   {
    "tienda": "Barrabes",
    "marca": "The North Face",
-   "nombre": "Chaqueta the north face Nuketo Synthetic Insulated Jacket",
-   "precio": 91.1,
-   "antes": 150.0,
+   "nombre": "Chaqueta the north face Terra Peak Jacket",
+   "precio": 124.43,
+   "antes": 205.0,
    "descuento": 39,
    "frio": 0.8,
-   "agua": 0.0,
+   "agua": 0.5,
    "capucha": false,
    "talla_m": "sí",
    "talla_fuente": "listado",
    "min_30_dias": null,
-   "puntos": 40.2,
-   "url": "https://www.barrabes.com/the-north-face-m-nuketo-synth-ins-jkt/product-604497"
-  }
- ],
- "siguientes": [
+   "ref": null,
+   "puntos": 33.4,
+   "url": "https://www.barrabes.com/the-north-face-m-terra-peak-jkt-summit/product-604862",
+   "texto": "la chaqueta terra peak jacket de the north face para hombre esta disenada para ofrecer proteccion termica resistencia y libertad de movimiento durante la practica de senderismo trekking y otras actividades de montana en condiciones de frio. chaqueta the north face terra peak jacket la chaqueta terra peak jacket de the north face para hombre esta disenada para ofrecer proteccion termica resistencia y libertad de movimiento durante la practica de senderismo trekking y otras actividades de montana "
+  },
   {
    "tienda": "Barrabes",
    "marca": "Helly Hansen",
@@ -177,24 +287,10 @@
    "talla_m": "sí",
    "talla_fuente": "listado",
    "min_30_dias": null,
+   "ref": null,
    "puntos": 30.3,
-   "url": "https://www.barrabes.com/chaqueta-helly-hansen-crew-insulator-jacket-20/product-565757"
-  },
-  {
-   "tienda": "Barrabes",
-   "marca": "Helly Hansen",
-   "nombre": "helly hansen Crew Insulator Jacket 2.0",
-   "precio": 115.78,
-   "antes": 185.0,
-   "descuento": 37,
-   "frio": 0.8,
-   "agua": 0.0,
-   "capucha": false,
-   "talla_m": "sí",
-   "talla_fuente": "html",
-   "min_30_dias": null,
-   "puntos": 27.9,
-   "url": "https://www.barrabes.com/helly-hansen-crew-insulator-jacket-20/product-100138"
+   "url": "https://www.barrabes.com/chaqueta-helly-hansen-crew-insulator-jacket-20/product-565757",
+   "texto": "chaqueta aislante suave y comoda ideal para actividades en climas frios. tejido repelente al agua aislamiento primaloft para una calidez superior y diseno nautico clasico. chaqueta helly hansen crew insulator jacket 2.0 chaqueta aislante suave y comoda ideal para actividades en climas frios. tejido repelente al agua aislamiento primaloft para una calidez superior y diseno nautico clasico. la crew insulator 2.0 es una chaqueta suave y comoda ideal para actividades en climas frios. confeccionada c"
   }
  ],
  "tiendas": {
@@ -233,30 +329,28 @@
     }
    ],
    "descartes": {
-    "sin abrigo": 2
+    "sin abrigo": 1
    },
    "ejemplos": [
     [
      "https://www.barrabes.com/chaqueta-the-north-face-antora-jacket/product-277728",
      "sin abrigo"
-    ],
-    [
-     "https://www.barrabes.com/the-north-face-m-terra-peak-jkt-summit/product-604862",
-     "sin abrigo"
     ]
    ],
-   "muestra": "\"> <script> $(document).ready(function () { var productObject = obtenerObjetoProducto('100138', '', \"helly hansen\", \"helly hansen crew insulator jkt 2.0 ebony\", 185, 69.22, 'EUR', idCatFinal, nombreCat1, nombreCat2, nombreCat3, nombreCat4, nombreCat5, 'Ebony', 1) arrItemsDL.push(productObject); arrItemsDLTotal.push(productObject); }); </script> <!-- Card product --> <div class=\"card--product\"> <div class=\"has__mouseover\"> <!-- Image --> <div class=\"card-image\" data-cup=\"0\" id=\"515807\" data-info=\"515807 - 185 - 115,78\"> <a onclick=\"onProductClick(100138)\" href=\"/helly-hansen-crew-insulator-jacket-20/product-100138\" title=\" Helly Hansen Crew Insulator Jacket 2.0\" tabindex=\"-1\"><img id=\"imgProd-100138\" data-imgnum=\"0\" src=\"https://cdn.barrabes.com/product/Medium/852604.jpg\" alt=\" Helly Hansen Crew Insulator Jacket 2.0\" onerror=\"this.onerror = null; this.src = '/Content/images/Barrabes/product/medium/es/no-imagen.png'\" width=\"360\" height=\"360\" /></a> <div class=\"card-slider-arrows\"> <button class=\"nav-arrow_left\" role=\"button\" onclick=\"CambiarImagen(100138, [&quot;852604.jpg&quot;,&quot;852604_1.jpg&quot;,&quot;852604_2.jpg&quot;,&quot;852604_3.jpg&quot;,&quot;852604_4.jpg&quot;,&quot;852604_5.jpg&quot;,&quot;852604_6.jpg&quot;], 'pre')\"><span class=\"sr-only\">Atr&#225;s</span></button> <button class=\"nav-arrow_right\" role=\"button\" onclick=\"CambiarImagen(100138, [&quot;852604.jpg&quot;,&quot;852604_1.jpg&quot;,&quot;852604_2.jpg&quot;,&quot;852604_3.jpg&quot;,&quot;852604_4.jpg&quot;,&quot;852604_5.jpg&quot;,&quot;852604_6.jpg&quot;], 'sig')\"><span class=\"sr-only\">Siguiente</span></button> </div> <!-- Btn Fav --> <!-- Discount tag --> <div class=\"card-tag tag-discount\"> -37% </div> <!-- Outlet stock tag --> </div> <!-- Content --> <div Class=\"card-content\"> <a onclick=\"onProductClick(100138",
    "fichas_unicas": 248,
    "de_mis_marcas": 71,
    "candidatas": 13,
    "sin_talla_en_listado": 1,
    "muestra_ficha": [
-    "{\"@context\": \"https://schema.org/\", \"@type\": \"Product\", \"name\": \"Chaqueta columbia Powder Lite II Hooded Jacket\", \"image\": [\"https://cdn.barrabes.com/product/Large/288568_2908202482051.jpg\", \"https://cdn.barrabes.com/product/Large/288568_1_2908202482052.jpg\", \"https://cdn.barrabes.com/product/Large/288568_2_2908202482052.jpg\", \"https://cdn.barrabes.com/product/Large/288568_3_2908202482053.jpg\", \"https://cdn.barrabes.com/product/Large/288568_4_2908202482053.jpg\", \"https://cdn.barrabes.com/product/Large/288568_5_2908202482053.jpg\", \"https://cdn.barrabes.com/product/Large/288568_6_2908202482054.jpg\"], \"description\": \"Chaqueta aislante con capucha Powder Lite II para hombre\", \"sku\": \"288568\", \"brand\": {\"@type\": \"Brand\", \"name\": \"Columbia\"}, \"color\": [\"COLLEGIATE\"], \"offers\": [{\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405699\", \"gtin13\": \"0195981412949\", \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\": \"https://schema.org/InStock\", \"seller\": {\"name\": \"Barrabes\", \"@type\": \"Organization\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"/Content/images/barrabes/logo-barrabes.png\"}, \"email\": \"atencioncliente@barrabes.com\"}}, {\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405700\", \"gtin13\": \"0195981412963\", \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\": \"https://schema.org/InStock\", \"seller\": {\"name\": \"Barrabes\", \"@type\": \"Organization\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"/Content/images/barrabes/logo-barrabes.png\"}, \"email\": \"atencioncliente@barrabes.com\"}}, {\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405701\", \"gtin13\": \"0195981412956\", \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\": \"https://schema.org/InStock\", \"seller\": {\"name\": \"Barrabes\", \"@type\": \"Organization\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"/Content/images/barrabes/logo-barrabes.png\"}, \"email\": \"atencioncliente@barrabes.com\"}}, {\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405702\", \"gtin13\": \"0195981412925\", \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\": \"https://schema.org/InStock\", \"seller\": {\"name\": \"Barrabes\", \"@type\": \"Organization\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"/Content/images/barrabes/logo-barrabes.png\"}, \"email\": \"atencioncliente@barrabes.com\"}}, {\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405703\", \"gtin13\": \"0195981412932\", \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\""
+    "{\"@context\": \"https://schema.org/\", \"@type\": \"Product\", \"name\": \"Chaqueta columbia Powder Lite II Hooded Jacket\", \"image\": [\"https://cdn.barrabes.com/product/Large/288568_2908202482051.jpg\", \"https://cdn.barrabes.com/product/Large/288568_1_2908202482052.jpg\", \"https://cdn.barrabes.com/product/Large/288568_2_2908202482052.jpg\", \"https://cdn.barrabes.com/product/Large/288568_3_2908202482053.jpg\", \"https://cdn.barrabes.com/product/Large/288568_4_2908202482053.jpg\", \"https://cdn.barrabes.com/product/Large/288568_5_2908202482053.jpg\", \"https://cdn.barrabes.com/product/Large/288568_6_2908202482054.jpg\"], \"description\": \"Chaqueta aislante con capucha Powder Lite II para hombre\", \"sku\": \"288568\", \"brand\": {\"@type\": \"Brand\", \"name\": \"Columbia\"}, \"color\": [\"COLLEGIATE\"], \"offers\": [{\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405699\", \"gtin13\": \"0195981412949\", \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\": \"https://schema.org/InStock\", \"seller\": {\"name\": \"Barrabes\", \"@type\": \"Organization\", \"logo\": {\"@type\": \"ImageObject\", \"url\": \"/Content/images/barrabes/logo-barrabes.png\"}, \"email\": \"atencioncliente@barrabes.com\"}}, {\"@type\": \"Offer\", \"url\": \"https://www.barrabes.com/chaqueta-columbia-powder-lite-ii-hooded-jacket/product-288568\", \"priceCurrency\": \"EUR\", \"price\": \"94.24\", \"sku\": \"1405700\", \"gtin13\": \"0195981412963\", \"itemCondition\": \"https://s"
    ],
-   "validas": 11,
-   "lado_precio": {
-    "despues": 11
-   }
+   "muestra_tallas": [
+    "https://www.barrabes.com/helly-hansen-crew-insulator-jacket-20/product-100138",
+    " <input id=\"tal-S\" name=\"tallas\" type=\"radio\" /> <label for=\"tal-S\">S</label> </li> <li onclick=\"CambiarTalla('100138','M')\"> <input id=\"tal-M\" name=\"tallas\" type=\"radio\" /> <label for=\"tal-M\">M</label> </li> <li onclick=\"CambiarTalla('100138','L')\"> <input id=\"tal-L\" name=\"tallas\" type=\"radio\" checked /> <label for=\"tal-L\">L</label> </li> <li on"
+   ],
+   "validas": 12,
+   "leidas": 13,
+   "sin_leer": 0
   },
   "Forum Sport": {
    "robots": 200,
@@ -265,72 +359,64 @@
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c",
      "codigo": 200,
      "fichas": 91,
-     "con_precios": 87
+     "con_precios": 84,
+     "exactas": 75
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=2",
      "codigo": 200,
      "fichas": 98,
-     "con_precios": 94
+     "con_precios": 90,
+     "exactas": 84
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=3",
      "codigo": 200,
      "fichas": 91,
-     "con_precios": 89
+     "con_precios": 86,
+     "exactas": 74
+    },
+    {
+     "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=4",
+     "codigo": 200,
+     "fichas": 91,
+     "con_precios": 83,
+     "exactas": 67
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c",
      "codigo": 200,
      "fichas": 89,
-     "con_precios": 89
+     "con_precios": 88,
+     "exactas": 72
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=2",
      "codigo": 200,
      "fichas": 103,
-     "con_precios": 102
+     "con_precios": 101,
+     "exactas": 89
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=3",
      "codigo": 200,
      "fichas": 100,
-     "con_precios": 99
+     "con_precios": 99,
+     "exactas": 84
+    },
+    {
+     "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=4",
+     "codigo": 200,
+     "fichas": 98,
+     "con_precios": 96,
+     "exactas": 78
     }
    ],
    "descartes": {
-    "precio fuera de rango": 13,
-    "sin abrigo": 13
+    "precio fuera de rango": 3,
+    "sin abrigo": 12
    },
    "ejemplos": [
-    [
-     "https://www.forumsport.com/es-es/the-north-face-chaqueta-impermeable-insulada-hombre-m-zaneck-jacket-nf0a4m8h-1001018520-p",
-     "precio 215 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-grand-trek-iv-down-hooded-jacket-2174235-1001107746-p",
-     "precio 198 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/the-north-face-chaqueta-impermeable-insulada-hombre-m-millerton-insulated-jacket-nf0a3yfi-1000978594-p",
-     "precio 140 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/the-north-face-chaqueta-outdoor-hombre-m-bettaforca-lt-down-hoodie-nf0a8g7s-1001099207-p",
-     "precio 208 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-3-element-blocker-iii-interchange-jacket-2090122-1001089766-p",
-     "precio 143 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-hombre-vancouver-rain-jacket-53935-1001110694-p",
-     "sin abrigo"
-    ],
-    [
-     "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-hombre-vancouver-rain-jacket-53935-1001133930-p",
-     "sin abrigo"
-    ],
     [
      "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-pouring-adventure-iii-jacket-2117171-1001107731-p",
      "precio 57 €"
@@ -340,27 +426,7 @@
      "precio 57 €"
     ],
     [
-     "https://www.forumsport.com/es-es/the-north-face-chaqueta-outdoor-hombre-m-hydrenalite-down-jacket-nf0a88xu-1001114626-p",
-     "precio 146 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-pouring-adventure-iii-jacket-2117171-1001060795-p",
-     "precio 57 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/adidas-chaqueta-impermeable-hombre-mt-ess-2l-r-jkt-ka6927-1001072283-p",
-     "sin abrigo"
-    ],
-    [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1001105087-p",
-     "sin abrigo"
-    ],
-    [
      "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1001083843-p",
-     "sin abrigo"
-    ],
-    [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1001059995-p",
      "sin abrigo"
     ],
     [
@@ -368,16 +434,16 @@
      "sin abrigo"
     ],
     [
-     "https://www.forumsport.com/es-es/the-north-face-chaqueta-outdoor-hombre-m-aconcagua-hooded-jacket-nf0a8h0k-1001104437-p",
-     "precio 139 €"
+     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1001059995-p",
+     "sin abrigo"
     ],
     [
-     "https://www.forumsport.com/es-es/the-north-face-chaqueta-outdoor-hombre-m-diablo-down-20-jacket-8993-1001082045-p",
-     "precio 205 €"
+     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-pouring-adventure-iii-jacket-2117171-1001056710-p",
+     "precio 57 €"
     ],
     [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-landroamer-puffer-jacket-2088081-1001089578-p",
-     "precio 145 €"
+     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1000935959-p",
+     "sin abrigo"
     ],
     [
      "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-hombre-vancouver-rain-jacket-53935-1001133934-p",
@@ -388,7 +454,7 @@
      "sin abrigo"
     ],
     [
-     "https://www.forumsport.com/es-es/adidas-chaqueta-impermeable-hombre-mt-2l-rain-j-jy4118-1001102730-p",
+     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1001105087-p",
      "sin abrigo"
     ],
     [
@@ -396,28 +462,32 @@
      "sin abrigo"
     ],
     [
-     "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-hombre-loke-jacket-63396-1001117377-p",
+     "https://www.forumsport.com/es-es/the-north-face-chaqueta-impermeable-hombre-m-quest-mono-jacket-nf0a8g0r-1001078266-p",
      "sin abrigo"
     ],
     [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-arctic-crest-down-hooded-jacket-2088774-1001025592-p",
-     "precio 238 €"
+     "https://www.forumsport.com/es-es/the-north-face-chaqueta-impermeable-hombre-m-antora-jacket-nf0a7qey4h01-1000978518-p",
+     "sin abrigo"
+    ],
+    [
+     "https://www.forumsport.com/es-es/adidas-chaqueta-impermeable-hombre-mt-2l-rain-j-jy4118-1001102730-p",
+     "sin abrigo"
+    ],
+    [
+     "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-hombre-loke-jacket-63396-1001117376-p",
+     "sin abrigo"
     ]
    ],
-   "muestra": " </div> <div class=\"gridFashionHeaderColours\"> <div class=\"total-brothers hidden-mobile-tablet\"> <span>3 colores</span> </div> </div> </div> </div> <div class=\"product-variants-container\"> <div class=\"product-variants\"> <div class=\"product-variant\"> <a class=\"thumbnail-img\" href=\"/es-es/the-north-face-chaqueta-impermeable-hombre-m-quest-mono-jacket-nf0a8g0r-1001078266-p\"> <img loading=\"lazy\" class=\"image-product-box-price\" src=\"/es-es/images/the-north-face-chaqueta-impermeable-hombre-quest-mono-marron-03-1001078266-200x200-f\" title=\"QUEST MONO\" alt=\"QUEST MONO\" data-variant-full-data='QUEST MONO#->/es-es/the-north-face-chaqueta-impermeable-hombre-m-quest-mono-jacket-nf0a8g0r-1001078266-p#->/es-es/images/the-north-face-chaqueta-impermeable-hombre-quest-mono-marron-03-1001078266-500x500-f#->M;L;XL;#->5264883,5264884,5264885,#->Solo 1 ud. para entrega el 30/12/26|Solo 1 ud. para entrega el 30/12/26|Solo 1 ud. para entrega el 30/12/26|#-> <div class=\"price-tag-small\"> <div class=\"price-content\" itemscope=\"\"> <span class=\"price classColorPrice\" > 82,80 €</span> </div> <span class=\"previous-price classDisplayPrice\"> 129,99 €</span> <div class=\"headband-discount classDisplayPrice\"> <span class=\"discount\" style=\"background-color: #; color: #E22218\"> -36<small>%</small><br> </span> </div> </div> <div class=\"hidden-mobile hidden-tablet\"> ",
-   "fichas_unicas": 426,
-   "de_mis_marcas": 169,
-   "candidatas": 115,
-   "sin_talla_en_listado": 0,
+   "fichas_unicas": 522,
+   "de_mis_marcas": 199,
+   "candidatas": 72,
+   "sin_talla_en_listado": 24,
    "muestra_ficha": [
-    "{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"The North Face ZANECK\", \"url\": \"https://www.forumsport.com/es-es/the-north-face-chaqueta-impermeable-insulada-hombre-m-zaneck-jacket-nf0a4m8h-1001018520-p\", \"color\": \"MARRON\", \"sku\": \"1001018520\", \"image\": \"https://www.forumsport.com/es-es/images/the-north-face-chaqueta-impermeable-insulada-hombre-zaneck-marron-03-1001018520-500x500-f\", \"description\": \"La chaqueta con capucha y ribete de pelo desmontable Zaneck de The North Face es ideal para quienes buscan estilo y funcionalidad. Su capucha ajustable y cremallera bidireccional oculta por una tapeta con botones a presión garantizan un ajuste perfecto y protección contra el frío. Los bolsillos abiertos para las manos con solapa y el bolsillo interior con cremallera en el pecho ofrecen comodidad y seguridad para tus pertenencias. El aislamiento sintético Heatseeker proporciona calidez, ligereza, durabilidad y compresibilidad, haciendo de esta chaqueta Zaneck para hombre una opción versátil para cualquier clima. Los puños con ribete elástico en el interior y tira ajustable mediante botón a presión aseguran un ajuste cómodo y personalizado. Además, el acolchado interior de diseño divertido añade un toque de estilo único. Con la tecnología DryVent, esta chaqueta Zaneck para hombre de The North Face es impermeable, resistente al viento y transpirable, gracias a sus tejidos termosellados de dos y tres capas. Mantente seco y cómodo en cualquier condición climática mientras disfrutas de la máxima protección y rendimiento.\", \"model\": \"CHAQUETA IMPERMEABLE INSULADA HOMBRE\", \"itemCondition\": \"https://schema.org/NewCondition\", \"mpn\": \"NF0A4M8H\", \"brand\": {\"@type\": \"Brand\", \"name\": \"The North Face\", \"logo\": \"https://www.forumsport.com/medias/logo-TFN.png?context=bWFzdGVyfHJvb3R8MzcyNXxpbWFnZS9wbmd8YURFeEwyZzBNQzg1TnpZNE1UZ3hOell3TURNd0xuQnVad3xhYjY1NTVlNDllZjhkMTJiZmFiMzdjZTI3MjIyMDk1NmU4ZWVkOTU4OGJmZjllNDI1MGM2OThhZjdmMTE3ZGFi\"}, \"offers\": {\"@type\": \"Offer\", \"priceCurrency\": \"EUR\", \"price\": 215.03, \"availability\": \"https://schema.org/InStock\"}}"
+    "{\"@context\": \"https://schema.org\", \"@type\": \"Product\", \"name\": \"Columbia POWDER LITE II\", \"url\": \"https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-powder-lite-ii-hooded-jacket-2086944-1000995127-p\", \"color\": \"NEGRO\", \"sku\": \"1000995127\", \"image\": \"https://www.forumsport.com/es-es/images/columbia-chaqueta-impermeable-insulada-hombre-powder-lite-ii-negro-06-1000995127-500x500-f\", \"description\": \"La chaqueta aislante con capucha Powder Lite II para hombre es ideal para una amplia variedad de actividades al aire libre. Confeccionada con material deperlante al agua y tecnología de reflexión térmica, esta prenda te mantendrá cálido y seco en condiciones de llovizna y frío. Perfecta para finales de otoño y principios de invierno, su forro térmico reflectante y aislamiento Thermarator proporcionan un abrigo superior. Además, la chaqueta Columbia Powder Lite II para hombre ha sido diseñada sin PFA, utilizando un tratamiento hidrofóbico duradero que repele el agua sin dañar el medio ambiente. Esta chaqueta Columbia Powder Lite II para hombre es extremadamente funcional, con bolsillos laterales con cremallera y un bolsillo interior de seguridad para guardar tus objetos de valor. El dobladillo y la capucha ajustables, junto con los puños elásticos, aseguran un ajuste perfecto y sin fisuras.\", \"model\": \"CHAQUETA IMPERMEABLE INSULADA HOMBRE\", \"itemCondition\": \"https://schema.org/NewCondition\", \"mpn\": \"2086944\", \"brand\": {\"@type\": \"Brand\", \"name\": \"Columbia\", \""
    ],
-   "validas": 19,
-   "lado_precio": {
-    "dentro": 8,
-    "despues": 9,
-    "antes": 3
-   }
+   "validas": 25,
+   "leidas": 40,
+   "sin_leer": 32
   },
   "Nike": {
    "robots": 200,
@@ -470,172 +540,397 @@
      "sin abrigo"
     ]
    ],
-   "muestra": "v aria-hidden=\"true\" class=\"product-price is--current-price css-1mj7kho\" data-testid=\"product-price-reduced\">108,49 €</div><div aria-hidden=\"true\" class=\"product-price es__styling is--striked-out css-0\" data-testid=\"product-price\">154,99 €</div></div><div class=\"product-price__perc css-hkd8g8\">30 % de descuento</div></div></div></div></div></div></figure></div></div><div class=\"product-card product-grid__card css-1iasafi\" data-is-premium=\"false\" data-product-position=\"14\" data-testid=\"product-card\"><div class=\"product-card__body\" data-el-type=\"Card\" data-testid=\"product-card__body\"><figure><a class=\"product-card__link-overlay\" data-testid=\"product-card__link-overlay\" href=\"https://www.nike.com/es/t/tercera-equipacion-tottenham-hotspur-chaqueta-de-futbol-anthem-nike-dri-fit-hombre-pKSPiVgn/IO3463-523\" tabindex=\"-1\">Tercera equipación Tottenham Hotspur</a><a aria-label=\"Tercera equipación Tottenham Hotspur\" class=\"product-card__img-link-overlay\" data-el-type=\"Hero\" data-testid=\"product-card__img-link-overlay\" href=\"https://www.nike.com/es/t/tercera-equipacion-tottenham-hotspur-chaqueta-de-futbol-anthem-nike-dri-fit-hombre-pKSPiVgn/IO3463-523\"><div class=\"wall-image-loader css-x0baiy\" data-testid=\"wall-image-loader\"><img alt=\"Tercera equipación Tottenham Hotspur Chaqueta de fútbol Nike Dri-FIT Anthem - Hombre\" class=\"product-card__hero-image css-ocqh9\" fetchpriority=\"auto\" height=\"592\" loading=\"lazy\" sizes=\"(width &lt; 960px) 318px, (width &lt; 960px) and (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) 592px, (min-width: 960px) 592px\" src=\"https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b3be8911-f996-46ff-9c76-828374800fca/THFC+M+NK+ANTHM+JKT+KMD+3R.png\" srcSet=\"https://static.nike.com/a/images/c_limit,w_318,f_auto/t_product_v1/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b3be8911-f996-46ff-9c76-828374800fca/THFC+M+NK+ANTHM+JKT+KMD+3R.png 318w, https://static.nike.com/a/images/t_web_pw_592_v2/f_auto/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/b3be8911-f996-46ff-9c76-828374800",
    "fichas_unicas": 26,
    "de_mis_marcas": 11,
    "candidatas": 9,
    "sin_talla_en_listado": 0,
    "muestra_ficha": [
-    "{\"@context\": \"https://schema.org\", \"@type\": \"ProductGroup\", \"@id\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv#group\", \"name\": \"Tercera equipación FC Barcelona Chaqueta deportiva Nike Repel i96 - Hombre\", \"description\": \"Rinde homenaje al FC Barcelona con esta chaqueta con cremallera repelente al agua. Los puños y el dobladillo elásticos ayudan a mantener su forma, mientras que el espacio adicional en las mangas y el cuerpo permite moverse y vestirse a capas fácilmente.\", \"url\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv\", \"productGroupID\": \"jHimS8cv\", \"variesBy\": [\"https://schema.org/size\"], \"brand\": {\"@type\": \"Brand\", \"name\": \"Nike\"}, \"audience\": {\"@type\": \"PeopleAudience\", \"suggestedGender\": \"https://schema.org/Male\", \"suggestedMinAge\": 13}, \"hasVariant\": [{\"@type\": \"Product\", \"@id\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv/IO4327-010#size-XS\", \"name\": \"Tercera equipación FC Barcelona Chaqueta deportiva Nike Repel i96 - Hombre - Negro/Green Frost/University Gold - Size XS\", \"color\": \"Negro/Green Frost/University Gold\", \"description\": \"Rinde homenaje al FC Barcelona con esta chaqueta con cremallera repelente al agua. Los puños y el dobladillo elásticos ayudan a mantener su forma, mientras que el espacio adicional en las mangas y el cuerpo permite moverse y vestirse a capas fácilmente.\", \"mpn\": \"IO4327-010\", \"image\": \"https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/d170d8f8-af71-4c61-96bd-aeb842131f3c/FCB+M+NK+RPL+i96+TRK+JKT+W+3R.png\", \"size\": \"XS\", \"gtin\": \"00198960609729\", \"offers\": {\"@type\": \"Offer\", \"url\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv/IO4327-010\", \"price\": 76.99, \"priceCurrency\": \"EUR\", \"itemCondition\": \"https://schema.org/NewCondition\"}}, {\"@type\": \"Product\", \"@id\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv/IO4327-010#size-S\", \"name\": \"Tercera equipación FC Barcelona Chaqueta deportiva Nike Repel i96 - Hombre - Negro/Green Frost/University Gold - Size S\", \"color\": \"Negro/Green Frost/University Gold\", \"description\": \"Rinde homenaje al FC Barcelona con esta chaqueta con cremallera repelente al agua. Los puños y el dobladillo elásticos ayudan a mantener su forma, mientras que el espacio adicional en las mangas y el cuerpo permite moverse y vestirse a capas fácilmente.\", \"mpn\": \"IO4327-010\", \"image\": \"https://static.nike.com/a/images/t_default/u_9ddf04c7-2a9a-4d76-add1-d15af8f0263d,c_scale,fl_relative,w_1.0,h_1.0,fl_layer_apply/d170d8f8-af71-4c61-96bd-aeb842131f3c/FCB+M+NK+RPL+i96+TRK+JKT+W+3R.png\", \"size\": \"S\", \"gtin\": \"00198960642252\", \"offers\": {\"@type\": \"Offer\", \"url\": \"https://www.nike.com/es/t/tercera-equipacion-fc-bar"
+    "{\"@context\": \"https://schema.org\", \"@type\": \"ProductGroup\", \"@id\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv#group\", \"name\": \"Tercera equipación FC Barcelona Chaqueta deportiva Nike Repel i96 - Hombre\", \"description\": \"Rinde homenaje al FC Barcelona con esta chaqueta con cremallera repelente al agua. Los puños y el dobladillo elásticos ayudan a mantener su forma, mientras que el espacio adicional en las mangas y el cuerpo permite moverse y vestirse a capas fácilmente.\", \"url\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv\", \"productGroupID\": \"jHimS8cv\", \"variesBy\": [\"https://schema.org/size\"], \"brand\": {\"@type\": \"Brand\", \"name\": \"Nike\"}, \"audience\": {\"@type\": \"PeopleAudience\", \"suggestedGender\": \"https://schema.org/Male\", \"suggestedMinAge\": 13}, \"hasVariant\": [{\"@type\": \"Product\", \"@id\": \"https://www.nike.com/es/t/tercera-equipacion-fc-barcelona-chaqueta-deportiva-nike-repel-i96-hombre-jHimS8cv/IO4327-010#size-XS\", \"name\": \"Tercera equipación FC Barcelona Chaqueta deportiva Nike Repel i96 - Hombre - Negro/Green Frost/University Gold - Size XS\", \"color\": \"Negro/Green Frost/University Gold\", \"description\": \"Rinde homenaje al FC Barcelona con esta chaqueta con cremallera repelente al agua. Los puños y el dobladillo elásticos ayudan a mantener su forma, mientras que el espacio adicional en las mangas y el cuerpo permite moverse y vestirse a capas fácil"
    ],
    "validas": 0,
-   "lado_precio": {}
-  }
- },
- "acceso": {
+   "leidas": 9,
+   "sin_leer": 0
+  },
   "Hardloop": {
    "robots": 200,
-   "listado": {
-    "ok": true,
-    "url": "https://www.hardloop.es/productos/2326-columbia-rabejas",
-    "codigo": 200,
-    "bytes": 627566,
-    "parejas_precio": 62,
-    "fichas_jsonld": 0,
-    "muestra": "Columbia - Rebajas & Promociones Skip to main content Envío gratuito desde 100 €* Devolución gratuita bajo 100 días Asesoramiento experto Solicitar una cita Contáctenos Preguntas frecuentes (FAQ) +33 4 85 21 31 84 Iniciar sesión Acceso Iniciar sesión Contraseña olvidada Ropa"
+   "listados": [
+    {
+     "url": "https://www.hardloop.es/productos/2326-columbia-rabejas",
+     "codigo": 200,
+     "fichas": 52,
+     "con_precios": 52
+    },
+    {
+     "url": "https://www.hardloop.es/productos/2326-columbia-rabejas?p=2",
+     "codigo": 200,
+     "fichas": 51,
+     "con_precios": 50
+    },
+    {
+     "url": "https://www.hardloop.es/productos/2326-columbia-rabejas?p=3",
+     "codigo": 200,
+     "fichas": 51,
+     "con_precios": 51
+    },
+    {
+     "url": "https://www.hardloop.es/productos/3595-helly-hansen-rebajas",
+     "codigo": 200,
+     "fichas": 46,
+     "con_precios": 46
+    },
+    {
+     "url": "https://www.hardloop.es/productos/3595-helly-hansen-rebajas?p=2",
+     "codigo": 200,
+     "fichas": 45,
+     "con_precios": 45
+    },
+    {
+     "url": "https://www.hardloop.es/productos/3595-helly-hansen-rebajas?p=3",
+     "codigo": 200,
+     "fichas": 54,
+     "con_precios": 54
+    },
+    {
+     "url": "https://www.hardloop.es/outlet/7902-parkas-ofertas",
+     "codigo": 200,
+     "fichas": 40,
+     "con_precios": 40
+    },
+    {
+     "url": "https://www.hardloop.es/outlet/7901-chaquetas-dobles-ofertas",
+     "codigo": 200,
+     "fichas": 46,
+     "con_precios": 46
+    },
+    {
+     "url": "https://www.hardloop.es/outlet/7903-chaquetas-plumas-sinteticas-ofertas",
+     "codigo": 200,
+     "fichas": 43,
+     "con_precios": 43
+    },
+    {
+     "url": "https://www.hardloop.es/outlet/7905-chaquetas-esqui-ofertas",
+     "codigo": 200,
+     "fichas": 45,
+     "con_precios": 45
+    }
+   ],
+   "descartes": {
+    "sin talla M": 13,
+    "sin abrigo": 3
    },
-   "ficha": {
-    "ok": true,
-    "url": "https://www.hardloop.es/producto/118101-columbia-puffecttm-iv-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
-    "codigo": 200,
-    "bytes": 551664,
-    "parejas_precio": 47,
-    "fichas_jsonld": 0,
-    "muestra": "Columbia Puffect™ IV Hooded Jacket - Chaqueta de fibra sintética - Hombre | Hardloop Skip to main content Envío gratuito desde 100 €* Devolución gratuita bajo 100 días Asesoramiento experto Solicitar una cita Contáctenos Preguntas frecuentes (FAQ) +33 4 85 21 31 84 Iniciar sesión Acceso Iniciar sesión Contraseña olvidada Ropa"
-   },
-   "ok": true
+   "ejemplos": [
+    [
+     "https://www.hardloop.es/producto/69776-columbia-labyrinth-loop-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/86427-columbia-pike-lake-novelty-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/71982-columbia-puffect-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/59857-helly-hansen-sirdal-insulated-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/26607-helly-hansen-lifaloft-insulator-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/55447-columbia-pike-lake-ii-hooded-jacket-chaqueta-de-plumas-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/69793-columbia-powder-lite-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/100673-columbia-trailborne-25l-shell-jacket-chaqueta-impermeable-hombre",
+     "sin abrigo"
+    ],
+    [
+     "https://www.hardloop.es/producto/20534-columbia-challenger-pullover-chaqueta-impermeable-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/57500-columbia-watertight-ii-jacket-chaqueta-impermeable-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/59345-columbia-ampli-dry-ii-shell-chaqueta-impermeable-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/69799-columbia-pouring-adventure-iii-jacket-chaqueta-impermeable-hombre",
+     "sin abrigo"
+    ],
+    [
+     "https://www.hardloop.es/producto/83709-columbia-hikebound-ii-jacket-chaqueta-impermeable-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/83711-columbia-inner-limits-iii-jacket-chaqueta-impermeable-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/75092-columbia-boulder-falls-jacket-chaqueta-impermeable-hombre",
+     "sin abrigo"
+    ],
+    [
+     "https://www.hardloop.es/producto/118032-columbia-inner-limitstm-insulated-jacket-chaqueta-hombre",
+     "sin talla M"
+    ]
+   ],
+   "fichas_unicas": 397,
+   "de_mis_marcas": 78,
+   "candidatas": 4,
+   "sin_talla_en_listado": 0,
+   "muestra_ficha": [],
+   "por_recomendadas": 18,
+   "validas": 6,
+   "leidas": 22,
+   "sin_leer": 0
   },
   "Atmosfera Sport": {
    "robots": 200,
-   "listado": {
-    "ok": true,
-    "url": "https://www.atmosferasport.es/chaqueta-the-north-face-outlet-hombre-3211",
-    "codigo": 200,
-    "bytes": 368647,
-    "parejas_precio": 13,
-    "fichas_jsonld": 0,
-    "muestra": "Ofertas Imperdibles En Chaquetas The North Face Para Hombres | Atmósfera Sport ¡Solo te quedan 50,00 € para el envío gratuito! País Español (Spanish) Français (French) Português PT (Portuguese) Tiendas Mi cuenta Favoritos 0 Mi cesta / Vacio Tu cesta × No hay más productos en tu cesta HOMBRE Cal"
+   "listados": [
+    {
+     "url": "https://www.atmosferasport.es/chaqueta-the-north-face-outlet-hombre-3211",
+     "codigo": 200,
+     "fichas": 13,
+     "con_precios": 13
+    },
+    {
+     "url": "https://www.atmosferasport.es/outlet-chaquetas-esqui-y-snow-hombre-3711",
+     "codigo": 200,
+     "fichas": 48,
+     "con_precios": 46
+    },
+    {
+     "url": "https://www.atmosferasport.es/outlet-plumas-hombre-3709",
+     "codigo": 200,
+     "fichas": 48,
+     "con_precios": 46
+    },
+    {
+     "url": "https://www.atmosferasport.es/outlet-abrigos-hombre-3706",
+     "codigo": 200,
+     "fichas": 48,
+     "con_precios": 46
+    }
+   ],
+   "descartes": {
+    "sin talla M": 4
    },
-   "ficha": {
-    "ok": true,
-    "url": "https://www.atmosferasport.es/the-north-face/chaqueta-de-esqui-the-north-face-descendant-azul-hombre-177592.html",
-    "codigo": 200,
-    "bytes": 338321,
-    "parejas_precio": 3,
-    "fichas_jsonld": 2,
-    "producto": "{\"@context\": \"https://schema.org/\", \"@type\": \"ProductGroup\", \"name\": \"Chaqueta de Esquí The North Face Descendant Azul Hombre\", \"description\": \"Compra online Chaqueta de Esquí The North Face Descendant Azul Hombre en Atmosfera Sport con los mejores precios del mercado\", \"url\": \"https://www.atmosferasport.es/the-north-face/chaqueta-de-esqui-the-north-face-descendant-azul-hombre-177592.html\", \"category\": \"The North Face\", \"sku\": \"177592\", \"brand\": {\"@type\": \"Brand\", \"name\": \"The North Face\"}, \"productGroupID\": \"177592\", \"variesBy\": [\"https://schema.org/size\"], \"hasVariant\": [{\"@type\": \"Product\", \"@id\": \"#product-snippet-id177592v2034712\", \"name\": \"Chaqueta de Esquí The North Face Descendant Azul Hombre\", \"description\": \"Compra online Chaqueta de Esquí The North Face Descendant Azul Hombre en Atmosfera Sport con los mejores precios del mercado\", \"image\": \"https://media.atmosferasport.es/667",
-    "muestra": "Chaqueta de Esquí The North Face Descendant Azul Hombre | Atmósfera Sport ¡Solo te quedan 50,00 € para el envío gratuito! País Español (Spanish) Français (French) Português PT (Portuguese) Tiendas Mi cuenta Favoritos 0 Mi cesta / Vacio Tu cesta × No hay más productos en tu cesta HOMBRE Cal"
-   },
-   "ok": true
-  },
-  "Trekkinn": {
-   "robots": 200,
-   "listado": {
-    "ok": true,
-    "url": "https://www.tradeinn.com/trekkinn/en/columbia/347/m",
-    "codigo": 200,
-    "bytes": 251329,
-    "parejas_precio": 0,
-    "fichas_jsonld": 12,
-    "producto": "{\"@type\": \"Product\", \"name\": \"Columbia Challenger™ II Windbreaker jacket refurbished\", \"url\": \"https://www.tradeinn.com/trekkinn/en/columbia-challenger--ii-windbreaker-jacket-refurbished/144081162/p\", \"image\": \"https://www.tradeinn.com/h/14408/144081162/columbia-challenger--ii-windbreaker-jacket-refurbished.webp\", \"offers\": {\"@type\": \"Offer\", \"price\": 32.99, \"priceCurrency\": \"USD\", \"availability\": \"https://schema.org/InStock\"}}"
-   },
-   "ficha": {
-    "ok": true,
-    "url": "https://www.tradeinn.com/trekkinn/en/helly-hansen-banff-insulated-jacket/141144363/p",
-    "codigo": 200,
-    "bytes": 400783,
-    "parejas_precio": 0,
-    "fichas_jsonld": 4,
-    "producto": "{\"@type\": \"ProductGroup\", \"variesBy\": [\"https://schema.org/color\", \"https://schema.org/size\"], \"image\": \"https://www.tradeinn.com/f/14114/141144363/helly-hansen-banff-insulated-jacket.webp\", \"name\": \"Helly hansen Banff Insulated jacket\", \"sku\": \"141144363\", \"url\": \"https://www.tradeinn.com/trekkinn/en/helly-hansen-banff-insulated-jacket/141144363/p\", \"mpn\": \"63251-300-XL\", \"description\": \"Conquer the cold with the Helly Hansen Banff Insulated Jacket. This versatile, hooded insulator features advanced synthetic fill for exceptional warmth-to-weight, durable ripstop fabric, and a windproof design with a storm flap. Enjoy unrestricted movement with raglan sleeves and stretch. A PFC-free DWR treatment repels light moisture. Packable into its own pocket, it´s your perfect adventure companion. Sustainable lining and bluesign® certification ensure a product that´s good for you and the planet\", "
-   },
-   "ok": true
-  },
-  "SportsShoes": {
-   "robots": 200,
-   "listado": {
-    "ok": true,
-    "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets",
-    "codigo": 200,
-    "bytes": 1570332,
-    "parejas_precio": 84,
-    "fichas_jsonld": 0,
-    "muestra": ") morado ( 6 ) dorado ( 5 ) tierra ( 5 ) blanco ( 4 ) crema ( 4 ) plata ( 3 ) burdeos ( 2 ) multi ( 2 ) Característica Tipo Rebajado Rab Neutrino Pro chaqueta de plumón con capucha para hombre - SS27 390,59 € PVP 433,99 € PVP 433,99 € RonHill Tech All-Terrain Running Jacket - AW26 71,99 € PVP 89,99 € PVP 89,99 € Inov8 Stormshell V2 chaqueta impermeable para hombre - AW26 189,71 € PVP 210,79 € PVP "
-   },
-   "ficha": {
-    "ok": true,
-    "url": "https://www.sportsshoes.com/es-es/product/rab2071/rab-neutrino-pro-chaqueta-de-plumn-con-capucha-para-hombre---ss27",
-    "codigo": 200,
-    "bytes": 1187633,
-    "parejas_precio": 2,
-    "fichas_jsonld": 1,
-    "producto": "{\"@context\": \"http://schema.org/\", \"@type\": \"Product\", \"@id\": \"https://www.sportsshoes.com/es-es/product/rab2071/rab-neutrino-pro-chaqueta-de-plumn-con-capucha-para-hombre---ss27\", \"name\": \"Rab Neutrino Pro chaqueta de plumón con capucha para hombre - SS27\", \"description\": \"Tu refugio resistente para el invierno, la chaqueta Neutrino Pro Down ofrece calidez fiable, movilidad y capacidad de compactación para el montañismo y la exploración en altitud. Repele fácilmente la nieve y la ventisca gracias a su tejido exterior resistente a la intemperie Pertex Quantum Pro con ripstop, que aporta mayor durabilidad.\", \"brand\": {\"@type\": \"Brand\", \"name\": \"Rab\"}, \"sku\": \"RAB2071\", \"offers\": {\"@type\": \"Offer\", \"price\": 390.59, \"priceCurrency\": \"EUR\", \"itemCondition\": \"http://schema.org/NewCondition\", \"availability\": \"http://schema.org/InStock\", \"url\": \"https://www.sportsshoes.com/es-es/product/rab2071",
-    "muestra": "esta Navidad? Nuestra Guía te da ideas de regalos prácticos y recomendaciones de experto. 10 de diciembre de 2026 10% DTO Inicio Rab Rab Neutrino Pro chaqueta de plumón con capucha para hombre - SS27 390,59 € PVP 433,99 € army Talla EU S M L XL Añadir a la cesta Proceder con el pago Todos los impuestos y tasas están incluidos en el precio para cualquier pedido enviado a la UE. PROCESAMIENTO PRIORI"
-   },
-   "ok": true
-  },
-  "Blue Tomato": {
-   "robots": 200,
-   "listado": {
-    "ok": true,
-    "url": "https://www.blue-tomato.com/es-ES/",
-    "codigo": 200,
-    "bytes": 973885,
-    "parejas_precio": 0,
-    "fichas_jsonld": 0,
-    "muestra": "reo electrónico Hombre Mujer * Puedes darte de baja en cualquier momento. Al darte de alta, aceptas la política de privacidad de Blue Tomato. *El código de descuento es válido para compras mínimas de 50 €. Suscríbete a nuestro boletín electrónico ahora y consigue un descuento de 10% Suscribirse al boletín Métodos de pago Opciones de envío Envío exprés disponible Términos y condiciones Política de "
-   },
-   "ficha": {
-    "ok": false,
-    "url": "https://www.blue-tomato.com/es-ES/product/Columbia-Point+Park+II+Insulated+Chaqueta-736888",
-    "codigo": 404,
-    "bytes": 850095,
-    "parejas_precio": 0,
-    "fichas_jsonld": 0,
-    "motivo": "respuesta 404",
-    "texto": "Blue Tomato 404 Entrega rápida & devoluciones fáciles Desde 1988 Plazo de devolución extendida Elegir país Deutschland Österreich Schweiz (Deutsch) Suisse (Français) Svizzera (Italiano) France Nederla"
-   },
-   "ok": false
+   "ejemplos": [
+    [
+     "https://www.atmosferasport.es/the-north-face/chaqueta-de-esqui-the-north-face-descendant-azul-hombre-177592.html",
+     "sin talla M"
+    ],
+    [
+     "https://www.atmosferasport.es/columbia/chaqueta-de-esqui-y-snow-columbia-last-tracks-ii-hombre-azul-158439.html",
+     "sin talla M"
+    ],
+    [
+     "https://www.atmosferasport.es/helly-hansen/chaqueta-de-esqui-y-snow-helly-hansen-gravity-hombre-rojo-118730.html",
+     "sin talla M"
+    ],
+    [
+     "https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-negro-119269.html",
+     "sin talla M"
+    ]
+   ],
+   "fichas_unicas": 88,
+   "de_mis_marcas": 26,
+   "candidatas": 5,
+   "sin_talla_en_listado": 0,
+   "muestra_ficha": [
+    "{\"@context\": \"https://schema.org/\", \"@type\": \"ProductGroup\", \"name\": \"Chaqueta de Snow The North Face Build Up Hombre Clay Gris\", \"description\": \"Compra online Chaqueta de Snow The North Face Build Up Hombre Clay Gris en Atmosfera Sport con los mejores precios del mercado\", \"url\": \"https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris-119270.html\", \"category\": \"Moda deportiva para hombre\", \"sku\": \"119270\", \"brand\": {\"@type\": \"Brand\", \"name\": \"The North Face\"}, \"productGroupID\": \"119270\", \"variesBy\": [\"https://schema.org/size\"], \"hasVariant\": [{\"@type\": \"Product\", \"@id\": \"#product-snippet-id119270v1550791\", \"name\": \"Chaqueta de Snow The North Face Build Up Hombre Clay Gris\", \"description\": \"Compra online Chaqueta de Snow The North Face Build Up Hombre Clay Gris en Atmosfera Sport con los mejores precios del mercado\", \"image\": \"https://media.atmosferasport.es/455713-home_default/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris.jpg\", \"sku\": \"119270v1550791\", \"mpn\": \"NF0A82VM5II\", \"gtin13\": \"0197065288976\", \"size\": \"M\", \"offers\": {\"@type\": \"Offer\", \"priceCurrency\": \"EUR\", \"price\": \"80\", \"url\": \"https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris-119270.html\", \"priceValidUntil\": \"2027-01-07\", \"image\": [\"https://media.atmosferasport.es/455713-thickbox_default/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris.jpg\", \"https://media.atmosferasport"
+   ],
+   "validas": 1,
+   "leidas": 5,
+   "sin_leer": 0
   },
   "Bergfreunde": {
    "robots": 200,
-   "listado": {
-    "ok": true,
-    "url": "https://www.bergfreunde.es/outlet/parkas/",
-    "codigo": 200,
-    "bytes": 2110148,
-    "parejas_precio": 72,
-    "fichas_jsonld": 0,
-    "muestra": "Parkas | Comprar barato | Bergfreunde Ir al contenido principal Crear una cuenta de usuario Max de Bergfreunde \"Una cuenta te ofrece muchas ventajas:\" 5 € de descuento de bienvenida ** Acceso exclusivo a promociones de descuento Pedido más rápido Posibilidad de guardar productos en Crear una cuenta de usuario Iniciar sesión Correo electrónico * Cont"
+   "listados": [
+    {
+     "url": "https://www.bergfreunde.es/outlet/marcas/columbia/chaquetas-de-invierno/para--hombre/",
+     "codigo": 200,
+     "fichas": 8,
+     "con_precios": 8
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/marcas/helly-hansen/chaquetas-de-invierno/para--hombre/",
+     "codigo": 200,
+     "fichas": 7,
+     "con_precios": 7
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/marcas/the-north-face/chaquetas-de-invierno/para--hombre/",
+     "codigo": 200,
+     "fichas": 7,
+     "con_precios": 7
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/marcas/columbia/chaquetas-de-fibra-sintetica/para--hombre/",
+     "codigo": 200,
+     "fichas": 7,
+     "con_precios": 7
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/marcas/helly-hansen/chaquetas-de-fibra-sintetica/para--hombre/",
+     "codigo": 200,
+     "fichas": 2,
+     "con_precios": 2
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/marcas/the-north-face/chaquetas-de-fibra-sintetica/para--hombre/",
+     "codigo": 200,
+     "fichas": 8,
+     "con_precios": 8
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/parkas/para--hombre/",
+     "codigo": 200,
+     "fichas": 8,
+     "con_precios": 8
+    },
+    {
+     "url": "https://www.bergfreunde.es/outlet/chaquetas-de-esqui/para--hombre/",
+     "codigo": 200,
+     "fichas": 9,
+     "con_precios": 9
+    }
+   ],
+   "descartes": {
+    "sin talla M": 1
    },
-   "ficha": {
-    "ok": true,
-    "url": "https://www.bergfreunde.es/stoic-womens-warmdown-mmxx-pitea-parka-parka/",
-    "codigo": 200,
-    "bytes": 1231366,
-    "parejas_precio": 0,
-    "fichas_jsonld": 31,
-    "producto": "{\"@context\": \"https://schema.org/\", \"@type\": \"ProductGroup\", \"@id\": \"https://www.bergfreunde.es/stoic-womens-warmdown-mmxx-pitea-parka-parka/#product\", \"name\": \"Stoic - Women's WarmDown MMXX. Pitea Parka - Parka\", \"url\": \"https://www.bergfreunde.es/stoic-womens-warmdown-mmxx-pitea-parka-parka/\", \"brand\": {\"@type\": \"Brand\", \"name\": \"Stoic\"}, \"audience\": {\"@context\": \"https://schema.org\", \"@type\": \"PeopleAudience\", \"suggestedGender\": \"https://schema.org/Female\", \"suggestedMinAge\": 13}, \"productGroupID\": \"104-6238\", \"variesBy\": [\"https://schema.org/size\", \"https://schema.org/color\"], \"hasVariant\": [{\"@type\": \"Product\", \"sku\": \"104-6238-0411\", \"gtin\": \"4068448277206\", \"image\": \"https://www.bfgcdn.com/out/pictures/generated/product/1/600_600_90/sol_104-6238-0411_pic1_1.jpg\", \"name\": \"Stoic - Women's WarmDown MMXX. Pitea Parka - Parka - Black II | XS\", \"mpn\": \"ST-WI25-9-01298-A-022\", \"color\": ",
-    "muestra": "Stoic WarmDown MMXX. Pitea Parka - Parka Mujer | Envío gratuito | Bergfreunde Ir al contenido principal Crear una cuenta de usuario Hannes de Bergfreunde \"Una cuenta te ofrece muchas ventajas:\" 5 € de descuento de bienvenida ** Acceso exclusivo a promociones de descuento Pedido más rápido Posibilidad de guardar productos en Crear una cuenta de usuario Iniciar sesión Correo electrónico * Cont"
-   },
-   "ok": true
+   "ejemplos": [
+    [
+     "https://www.bergfreunde.es/the-north-face-huila-synthetic-hoodie-chaqueta-de-fibra-sintetica/",
+     "sin talla M"
+    ]
+   ],
+   "fichas_unicas": 48,
+   "de_mis_marcas": 47,
+   "candidatas": 1,
+   "sin_talla_en_listado": 0,
+   "muestra_ficha": [
+    "{\"@context\": \"https://schema.org/\", \"@type\": \"ProductGroup\", \"@id\": \"https://www.bergfreunde.es/the-north-face-huila-synthetic-hoodie-chaqueta-de-fibra-sintetica/#product\", \"name\": \"The North Face - Huila Synthetic Hoodie - Chaqueta de fibra sintética\", \"url\": \"https://www.bergfreunde.es/the-north-face-huila-synthetic-hoodie-chaqueta-de-fibra-sintetica/\", \"brand\": {\"@type\": \"Brand\", \"name\": \"The North Face\"}, \"audience\": {\"@context\": \"https://schema.org\", \"@type\": \"PeopleAudience\", \"suggestedGender\": \"https://schema.org/Male\", \"suggestedMinAge\": 13}, \"productGroupID\": \"004-5511\", \"variesBy\": [\"https://schema.org/size\", \"https://schema.org/color\"], \"hasVariant\": [{\"@type\": \"Product\", \"sku\": \"004-5511-0811\", \"gtin\": \"0197804196708\", \"image\": \"https://www.bfgcdn.com/out/pictures/generated/product/1/600_600_90/sol_004-5511-0811_pic1_1.jpg\", \"name\": \"The North Face - Huila Synthetic Hoodie - Chaqueta de fibra sintética - Smoked Pearl | XS\", \"mpn\": \"NF0A85A30UZ1004\", \"color\": \"Smoked Pearl\", \"size\": \"XS\", \"offers\": {\"@type\": \"Offer\", \"url\": \"https://www.bergfreunde.es/the-north-face-huila-synthetic-hoodie-chaqueta-de-fibra-sintetica/?aid=9ac79a4015e07635825e1b5326839c04&amp;\", \"priceCurrency\": \"EUR\", \"price\": 85.98, \"itemCondition\": \"https://schema.org/NewCondition\", \"availability\": \"https://schema.org/OutOfStock\", \"shippingDetails\": {\"@type\": \"OfferShippingDetails\", \"hasShippingService\": {\"@id\": \"https://www.bergfreunde.es/#standard_shipping_service\"}}, \"hasMerchantReturnPolicy\": "
+   ],
+   "validas": 0,
+   "leidas": 1,
+   "sin_leer": 0
   },
-  "Alltricks": {
-   "robots": 403,
-   "listado": {
-    "ok": false,
-    "url": "https://www.alltricks.es/C-2112649-liquidacion-chaquetones-y-parkas",
-    "codigo": 403,
-    "bytes": 5676,
-    "parejas_precio": 0,
-    "fichas_jsonld": 0,
-    "motivo": "muro anti-bots",
-    "texto": "Just a moment..."
+  "SportsShoes": {
+   "robots": 200,
+   "listados": [
+    {
+     "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets",
+     "codigo": 200,
+     "fichas": 72,
+     "con_precios": 59
+    },
+    {
+     "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets?nxtPurl=EUR/mens/clothing/jackets&page=2",
+     "codigo": 200,
+     "fichas": 72,
+     "con_precios": 64
+    },
+    {
+     "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets?nxtPurl=EUR/mens/clothing/jackets&page=3",
+     "codigo": 200,
+     "fichas": 72,
+     "con_precios": 63
+    },
+    {
+     "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets?nxtPurl=EUR/mens/clothing/jackets&page=4",
+     "codigo": 200,
+     "fichas": 72,
+     "con_precios": 64
+    }
+   ],
+   "descartes": {
+    "sin talla M": 8,
+    "sin abrigo": 2
    },
-   "ficha": {
-    "ok": false,
-    "motivo": "no encontré una ficha en el listado"
-   },
-   "ok": false
+   "ejemplos": [
+    [
+     "https://www.sportsshoes.com/es-es/product/nik26221/nike-miler-therma-fit-winterised-hombre-hooded-chaqueta---ho26",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1181/the-north-face-evolve-ii-triclimate-chaqueta-impermeable-3-en-1",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1227/the-north-face-andola-chaqueta-aislante-sinttica-con-capucha-para-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1370/the-north-face-vertical-thermal-full-zip-chaqueta-con-capucha",
+     "sin abrigo"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1008/the-north-face-stormgap-power-grid-chaqueta",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1856/the-north-face-yumiori-off-peak-chaqueta-para-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1931/the-north-face-lightning-zip-in-chaqueta-impermeable-para-hombre",
+     "sin abrigo"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/nik25883/nike-acg-phantazma-storm-fit-adv-hombre-chaqueta-impermeable---fa26",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1944/the-north-face-hike-utility-hombre-chaqueta-cortaviento",
+     "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/tnf1551/the-north-face-aconcagua-3-chaqueta-de-plumn-para-hombre",
+     "sin talla M"
+    ]
+   ],
+   "fichas_unicas": 288,
+   "de_mis_marcas": 48,
+   "candidatas": 15,
+   "sin_talla_en_listado": 0,
+   "muestra_ficha": [
+    "{\"@context\": \"http://schema.org/\", \"@type\": \"Product\", \"@id\": \"https://www.sportsshoes.com/es-es/product/adi19520/adidas-terrex-multi-insulated-chaqueta-de-trekking-para-hombre\", \"name\": \"adidas Terrex Multi Insulated chaqueta de trekking para hombre\", \"description\": \"Cuando el pronóstico anuncie clima frío, cierra la cremallera de esta chaqueta de trekking de adidas y sal al aire libre con confianza.\", \"brand\": {\"@type\": \"Brand\", \"name\": \"adidas\"}, \"sku\": \"ADI19520\", \"offers\": {\"@type\": \"Offer\", \"price\": 61.99, \"priceCurrency\": \"EUR\", \"itemCondition\": \"http://schema.org/NewCondition\", \"availability\": \"http://schema.org/InStock\", \"url\": \"https://www.sportsshoes.com/es-es/product/adi19520/adidas-terrex-multi-insulated-chaqueta-de-trekking-para-hombre\", \"priceSpecification\": {\"@type\": \"UnitPriceSpecification\", \"priceType\": \"https://schema.org/StrikethroughPrice\", \"price\": 123.99, \"priceCurrency\": \"EUR\"}}, \"image\": [\"https://cdn11.bigcommerce.com/s-21x65e8kfn/images/stencil/original/products/95616/541823/ADI19520_1000_1__40368.1793023961.png\"], \"color\": \"Charcoal solid grey\", \"category\": [\"Aire libre > Ropa > Chaquetas\"], \"additionalProperty\": [{\"@type\": \"PropertyValue\", \"name\": \"Features\", \"value\": \"Cálido\"}, {\"@type\": \"PropertyValue\", \"name\": \"Features\", \"value\": \"Bolsillo con cremallera\"}, {\"@type\": \"PropertyValue\", \"name\": \"Features\", \"value\": \"Cremallera completa\"}, {\"@type\": \"PropertyValue\", \"name\": \"Features\", \"value\": \"Transpirables\"}, {\"@type\": \"PropertyValue\", \"name\": "
+   ],
+   "validas": 5,
+   "leidas": 15,
+   "sin_leer": 0
+  },
+  "Trekkinn": {
+   "robots": 200,
+   "listados": [
+    {
+     "url": "https://www.tradeinn.com/trekkinn/es/columbia/347/m",
+     "codigo": 200,
+     "fichas": 11,
+     "con_precios": 0
+    }
+   ],
+   "descartes": {},
+   "ejemplos": [],
+   "fichas_unicas": 11,
+   "de_mis_marcas": 0,
+   "candidatas": 0,
+   "sin_talla_en_listado": 0,
+   "validas": 0,
+   "leidas": 0,
+   "sin_leer": 0
   }
  }
 }
