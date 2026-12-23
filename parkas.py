@@ -1,21 +1,24 @@
-"""Paso 3 del rediseño: lee ocho tiendas, filtra, puntúa y guarda el top 10. Solo stdlib.
-No envía Telegram ni usa Apify: el resultado queda en state_parkas.json.
+"""Alerta de parkas: lee siete tiendas, filtra, puntúa y envía por Telegram un top 10 al día. Solo stdlib.
+No usa Apify. La última lista enviada queda en state_parkas.json para marcar NEW y bajadas de precio.
 Respeta robots.txt, se identifica como bot y no insiste donde lo bloquean."""
 import gzip, html, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request, zlib
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
+from zoneinfo import ZoneInfo
 
 STATE_FILE = "state_parkas.json"
 UA = "NotificationBot/2.0 (alerta personal de precios; pocas lecturas al dia)"
 BOT = "notificationbot"
 FORCE = os.environ.get("FORCE") == "true"
+TG_TOKEN, TG_CHAT = os.environ.get("TELEGRAM_TOKEN", ""), os.environ.get("TELEGRAM_CHAT_ID", "")
+TG_API = "https://api.telegram.org"
 PAUSE_S, MAX_SECONDS = 3, 12 * 60     # pausa entre lecturas de una misma tienda
 
 # Reglas acordadas
 MIN_PRICE, MAX_PRICE, MIN_DISCOUNT = 60, 130, 30
 SIZE, TOP, MAX_PER_BRAND = "M", 10, 5
-MIN_COLD = 0.4                       # sin abrigo no entra
+MIN_COLD = 0.3                       # sin abrigo no entra
 WEIGHTS = {"precio": .30, "descuento": .25, "frio": .20, "agua": .15, "capucha": .10}
 BRANDS = {"The North Face": r"the north face|\btnf\b", "Columbia": r"\bcolumbia\b", "Helly Hansen": r"helly hansen",
           "adidas": r"\badidas\b", "Carhartt": r"\bcarhartt\b", "Nike": r"\bnike\b"}
@@ -51,7 +54,8 @@ SHOPS = {
         "listados": [ATMO + x for x in ("chaqueta-the-north-face-outlet-hombre-3211", "outlet-chaquetas-esqui-y-snow-hombre-3711",
                                         "outlet-plumas-hombre-3709", "outlet-abrigos-hombre-3706")],
         "ficha": r"(?:https://www\.atmosferasport\.es)?/[\w\-]+/[\w%.\-]+-\d+\.html", "max": 20,
-        "texto": (r"Descripción|Características", r"también te puede|Productos relacionados|te recomendamos|Newsletter")},
+        "texto": (r"Descripción|Características", r"también te puede|Productos relacionados|te recomendamos|Newsletter"),
+        "limite": 1600},
     "Bergfreunde": {
         "listados": [BERG + f"marcas/{m}/{c}/para--hombre/" for c in ("chaquetas-de-invierno", "chaquetas-de-fibra-sintetica")
                      for m in ("columbia", "helly-hansen", "the-north-face")]
@@ -61,16 +65,14 @@ SHOPS = {
         "texto": (r"De un vistazo", r"Vista general de valoraciones|Nuestras valoraciones")},
     "SportsShoes": {
         "listados": [SPSH] + [f"{SPSH}?nxtPurl=EUR/mens/clothing/jackets&page={n}" for n in (2, 3, 4)],
-        "ficha": r"(?:https://www\.sportsshoes\.com)?/es-es/product/[a-z0-9]+/[\w%.\-]+", "max": 15},
-    "Trekkinn": {   # solo sirve si da precios en euros
-        "listados": ["https://www.tradeinn.com/trekkinn/es/columbia/347/m"],
-        "ficha": r"(?:https://www\.tradeinn\.com)?/trekkinn/es/[\w%.\-]+/\d+/p\b", "max": 4},
+        "ficha": r"(?:https://www\.sportsshoes\.com)?/es-es/product/[a-z0-9]+/[\w%.\-]+", "max": 15,
+        "solo_datos": True},            # sus datos traen las características; el resto de la página habla de otras prendas
 }
 
 NOT_WANTED = re.compile(
     r"\b(mujer|women\w*|woman|wmns|dama|nin[oa]s?|kids?|junior|juvenil|infantil|chalecos?|vests?|gilet|pantalon\w*|pants?|"
     r"botas?|zapat\w*|guantes?|softshell|forro polar|fleece|futurefleece|polar|sudadera|camiseta|chandal|futbol|golf|"
-    r"cortavientos|poncho|running|ciclismo|padel|fitness|segunda mano|usad[oa]|refurbished|reacondicionad\w*)\b")
+    r"cortavientos|poncho|shirt jacket|overshirt|sobrecamisa|camisa|power grid|polartec|running|ciclismo|padel|fitness|segunda mano|usad[oa]|refurbished|reacondicionad\w*)\b")
 NOISE = re.compile(r"\b(?:no (?:\w+ ){0,4}(?:impermeable|waterproof)|(?:sin|no) (?:aislamiento|aislad\w+|relleno)|"
                    r"(?:cremalleras?|bolsillos?|costuras?) impermeables?|(?:donde|cuando) (?:el|la) (?:plumon|pluma)|"
                    r"(?:alternativa|similar|equivalente|parecid[oa]) (?:al?|a la) (?:plumon|plumas?)|"
@@ -203,9 +205,12 @@ def brand_of(text):
 def traits(name, slug, desc):
     """(frío 0-1, agua 0-1, capucha). La categoría de la tienda no basta para llamar impermeable a una prenda."""
     title, body = NOISE.sub(" ", norm(f"{name} {slug}")), NOISE.sub(" ", norm(desc))
+    hinted = re.search(r"\b(insulad[ao]|esqui|snow)\b", title)  # lo sugiere la categoría de la tienda, no la descripción
+    title = re.sub(r"\binsulad[ao]\b", " ", title)
     both = f"{title} {body}"
-    cold = (1.0 if DOWN.search(title) or DOWN.search(body) and not SYNTH.search(both) else
-            .8 if SYNTH.search(both) else .4 if LINED.search(both) else 0.0)
+    synthetic = re.search(r"relleno (?:del mismo material|(?:de|en) (?:poliester|fibra)|sintetico)", body)
+    cold = (.8 if synthetic else 1.0 if DOWN.search(title) or DOWN.search(body) and not SYNTH.search(both) else
+            .8 if SYNTH.search(both) else .4 if LINED.search(both) else .3 if hinted else 0.0)
     category = "impermeable" in title
     title = title.replace("impermeable", " ")
     dry = (1.0 if WATERPROOF.search(f"{title} {body}") else
@@ -359,19 +364,25 @@ def size_status(text, offers, item):
 
 
 def old_price(text, vis, price, hints):
+    listed = [o for p, o in hints if abs(p - price) < .02]
+    if listed:
+        return max(listed)
     m = re.search(rf"precio inicial:?\s*{NUM}\s?€", vis, re.I)
     if m and number(m.group(1)) > price:
         return number(m.group(1))
     for m in re.finditer(r'"(?:fullPrice|initialPrice|listPrice|originalPrice|oldPrice)"\s*:\s*"?([\d.]+)', text):
         if price < (number(m.group(1)) or 0) < price * 6:
             return number(m.group(1))
-    near = [o for p, o in pairs(vis) + list(hints) if abs(p - price) < .02]
+    near = [o for p, o in pairs(vis) if abs(p - price) < .02]
+    near = [o for o in near if round(o + price, 2) not in near]      # descarta el importe del ahorro ("ahorras 120 €")
     # "a partir de": el listado da el precio de la variante más barata, pero el PVP es el mismo
     return near[0] if near else next((o for p, o in hints if p <= price < o), None)
 
 
 def detail(vis, shop, name, short):
     """Texto descriptivo visible de la ficha, sin menús ni productos recomendados."""
+    if shop.get("solo_datos"):
+        return ""
     first, last = shop.get("texto", (None, None))
     start = re.search(first, vis) if first else None
     if start:
@@ -383,7 +394,7 @@ def detail(vis, shop, name, short):
         return ""
     end = re.search((last + "|" if last else "") + r"te recomendamos|también te puede|Productos (?:relacionados|similares)|Newsletter",
                     vis[a:])
-    return vis[a:a + min(end.start() if end else 3000, 5000)]
+    return vis[a:a + min(end.start() if end else 3000, shop.get("limite", 5000))]
 
 
 def short_name(name, brand):
@@ -437,7 +448,9 @@ def read_product(item, shop_name, shop, text):
     if size == "no":
         return None, "sin talla M"
     desc = str(main.get("description") or "")
-    desc = f"{desc} {detail(vis, shop, name, len(desc) < 150)}"
+    extra = main.get("additionalProperty") or []
+    extra = " . ".join(f"{x.get('name')} {x.get('value')}" for x in extra if isinstance(x, dict)) if isinstance(extra, list) else ""
+    desc = f"{desc} . {extra} . {detail(vis, shop, name, len(desc) < 150)}"
     cold, dry, hood = traits(name, slug, desc)
     if cold < MIN_COLD:
         return None, "sin abrigo"
@@ -446,7 +459,7 @@ def read_product(item, shop_name, shop, text):
     return {"tienda": shop_name, "marca": brand, "nombre": short_name(name, brand), "precio": price, "antes": old,
             "descuento": disc, "frio": cold, "agua": dry, "capucha": hood, "talla_m": size, "talla_fuente": source,
             "min_30_dias": number(low.group(1)) if low else None, "ref": ref.group(0) if ref else None,
-            "puntos": score(price, disc, cold, dry, hood), "url": url, "texto": norm(desc)[:500]}, None
+            "puntos": score(price, disc, cold, dry, hood), "url": url, "texto": norm(desc)[:200]}, None
 
 
 def wanted(it, shop):
@@ -459,6 +472,8 @@ def wanted(it, shop):
 def candidate(it):
     good = [p for p in it["pares"] if fits(*p)]
     it["orden"] = max((score(p, discount(p, o), *traits("", it["slug"], "")) for p, o in good), default=0)
+    if re.search(r"insula|down|outdoor|plum|fibra|invierno|parka|acolch", it["slug"]):
+        it["orden"] += 15                   # primero las que parecen de abrigo; los impermeables finos, al final
     return bool(good)
 
 
@@ -516,12 +531,6 @@ def read_shop(name, shop, deadline):
         else:
             why[reason.split()[0] + " fuera de rango" if reason.startswith(("precio ", "descuento ")) and "en " not in reason else reason] += 1
             info["ejemplos"].append([it["url"], reason])
-        if deal and deal["talla_m"] != "sí" and "muestra_tallas" not in info:       # para afinar el lector
-            at = [i for z, _, i in html_sizes(text)[0] if z == SIZE]
-            info["muestra_tallas"] = [it["url"]] + [re.sub(r"\s+", " ", text[max(0, i - 500):i + 500]) for i in at[:2]]
-        if code == 200 and "muestra_ficha" not in info:
-            info["muestra_ficha"] = [json.dumps(n, ensure_ascii=False)[:1500] for n in ld_nodes(text)
-                                     if kind(n, "Product", "ProductGroup")][:1]
         if shop.get("vecinos") and code == 200:                 # las recomendadas traen precio y son del mismo tipo
             for n in listing_items(text, shop, final):
                 k = item_id(n["url"], shop)
@@ -531,7 +540,7 @@ def read_shop(name, shop, deadline):
                         queue.append(n)
                         info["por_recomendadas"] = info.get("por_recomendadas", 0) + 1
             queue.sort(key=lambda i: -i["orden"])
-    info.update(descartes=dict(why), validas=len(deals), leidas=read, sin_leer=len(queue), ejemplos=info["ejemplos"][:20])
+    info.update(descartes=dict(why), validas=len(deals), leidas=read, sin_leer=len(queue), ejemplos=info["ejemplos"][:12])
     return deals, info
 
 
@@ -557,6 +566,63 @@ def pick(deals):
     return out[:TOP], out[TOP:TOP + 15]
 
 
+# ---------- Mensaje ----------
+def euros(v):
+    return f"{v:.2f}".replace(".", ",") + " €"
+
+
+def title(d):
+    """Nombre corto: marca + modelo, sin 'Chaqueta', 'para hombre' ni mayúsculas sostenidas."""
+    t = re.sub(r"(?i)\b(chaqueta|parka|abrigo) de (esqu[ií] y snow|esqu[ií]|snow|monta[ñn]a|trekking|invierno|fibra sint[ée]tica|plumas)\b", " ", d["nombre"])
+    t = re.sub(rf"(?i)\b(chaqueta|para hombre|hombre|men'?s|con capucha|aislante|jkt|{re.escape(d['marca'])})\b", " ", t)
+    t = " ".join(w.capitalize() if w.isupper() and len(w) > 3 and w.isalpha() else w for w in t.split())
+    return f"{d['marca']} {t.strip(' -–,')}"
+
+
+def message(top, last, today, failed):
+    prev_url = {x["url"]: x["precio"] for x in last}
+    prev_key = {x["clave"]: x["precio"] for x in last}
+    lines = [f"<b>Parkas: top {len(top)} del {today:%d/%m}</b>", f"Talla {SIZE} · {MIN_PRICE}-{MAX_PRICE} € · desde -{MIN_DISCOUNT} %"]
+    if len(top) < TOP:
+        lines.append(f"Hoy solo {len(top)} cumplen las reglas." if top else "Hoy ninguna cumple las reglas.")
+    for n, d in enumerate(top, 1):
+        before, tag = prev_url.get(d["url"], prev_key.get(key_of(d))), ""
+        if last and before is None:
+            tag = " <b>NEW</b>"
+        elif before and before - d["precio"] >= .5:
+            tag = f" <b>Bajó {euros(before - d['precio'])}</b>"
+        facts = [{1.0: "impermeable", .5: "semi impermeable"}.get(d["agua"], "sin dato de lluvia"),
+                 "plumón" if d["frio"] == 1 else "aislada" if d["frio"] >= .8 else "forro ligero" if d["frio"] >= .4 else "abrigo sin confirmar",
+                 "con capucha" if d["capucha"] else "sin capucha"]
+        if d["talla_m"] != "sí":
+            facts.append(f"confirmar talla {SIZE}")
+        lines += ["", f"{n}. <a href=\"{html.escape(d['url'], quote=True)}\">{html.escape(title(d))}</a>{tag}",
+                  f"<b>{euros(d['precio'])}</b> (-{d['descuento']} %, antes {euros(d['antes'])})",
+                  f"{', '.join(facts)} · {html.escape(d['tienda'])}"]
+    if failed:
+        lines += ["", "Sin respuesta hoy: " + ", ".join(failed)]
+    return "\n".join(lines)
+
+
+def telegram(text):
+    data = urllib.parse.urlencode({"chat_id": TG_CHAT, "text": text, "parse_mode": "HTML",
+                                   "disable_web_page_preview": "true"}).encode()
+    try:
+        with urllib.request.urlopen(f"{TG_API}/bot{TG_TOKEN}/sendMessage", data=data, timeout=30) as r:
+            ok = json.load(r).get("ok")
+    except urllib.error.HTTPError as e:         # sin la URL: contiene el token
+        raise SystemExit(f"Telegram respondió {e.code}: {e.read(300).decode('utf-8', 'replace')}") from None
+    except OSError as e:
+        raise SystemExit(f"Telegram no responde: {type(e).__name__}") from None
+    if not ok:
+        raise SystemExit("Telegram no aceptó el mensaje")
+
+
+def key_of(d):
+    """Mismo modelo aunque cambie de color o de tienda."""
+    return norm(d["marca"]) + " " + " ".join([w for w in norm(d["nombre"]).split() if w not in FILLER][:2])
+
+
 # ---------- Principal ----------
 def main():
     try:
@@ -564,8 +630,9 @@ def main():
             prev = json.load(f)
     except (FileNotFoundError, ValueError):
         prev = {}
-    if prev.get("paso") == 3 and not FORCE:
-        print("El paso 3 ya se ejecutó. Usa 'Run workflow' para repetirlo."); return
+    today = datetime.now(ZoneInfo("Europe/Madrid"))
+    if prev.get("enviado") == f"{today:%Y-%m-%d}" and not FORCE:
+        print("La lista de hoy ya se envió."); return
     deadline, deals, shops = time.time() + MAX_SECONDS, [], {}
 
     def safe(name):
@@ -580,15 +647,17 @@ def main():
             shops[name] = i
             print(f"{name:16} fichas {i.get('fichas_unicas', 0)} | de mis marcas {i.get('de_mis_marcas', 0)} | candidatas "
                   f"{i.get('candidatas', 0)} | válidas {i.get('validas', 0)} | {i.get('descartes') or ''} {i.get('error', '')}")
+    failed = [n for n, i in shops.items() if not i.get("fichas_unicas")]
+    if len(failed) == len(SHOPS):
+        raise SystemExit("Ninguna tienda respondió; no se envía la lista.")
     top, rest = pick(deals)
-    print(f"\nTOP {len(top)} (talla {SIZE}, {MIN_PRICE}-{MAX_PRICE} €, desde -{MIN_DISCOUNT} %)")
-    for n, d in enumerate(top, 1):
-        dry = {1.0: "impermeable", .5: "semi impermeable"}.get(d["agua"], "sin dato de lluvia")
-        print(f"{n:2}. {d['puntos']:5} | {d['precio']:.2f} € (-{d['descuento']} %) | {d['marca']} | {d['nombre']} | frío {d['frio']} | "
-              f"{dry} | {'capucha' if d['capucha'] else 'sin capucha'} | talla M: {d['talla_m']} | {d['tienda']}\n    {d['url']}")
+    text = message(top, prev.get("lista") or [], today, failed)
+    print("\n" + html.unescape(re.sub(r"<[^>]+>", "", text)))
+    telegram(text)
     with open(STATE_FILE, "w") as f:
-        json.dump({"paso": 3, "fecha": datetime.now(timezone.utc).isoformat(), "top": top, "siguientes": rest,
-                   "tiendas": shops}, f, ensure_ascii=False, indent=1)
+        json.dump({"enviado": f"{today:%Y-%m-%d}", "fecha": datetime.now(timezone.utc).isoformat(),
+                   "lista": [{"url": d["url"], "clave": key_of(d), "precio": d["precio"]} for d in top],
+                   "top": top, "siguientes": rest, "tiendas": shops}, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
