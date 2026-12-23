@@ -1,6 +1,6 @@
 {
- "enviado": "2026-12-23",
- "fecha": "2026-12-23T21:11:08.922027+00:00",
+ "enviado": "2026-12-24",
+ "fecha": "2026-12-23T23:21:22.610563+00:00",
  "lista": [
   {
    "url": "https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris-119270.html",
@@ -343,11 +343,29 @@
    "puntos": 30.3,
    "url": "https://www.barrabes.com/chaqueta-helly-hansen-crew-insulator-jacket-20/product-565757",
    "texto": "chaqueta aislante suave y comoda ideal para actividades en climas frios. tejido repelente al agua aislamiento primaloft para una calidez superior y diseno nautico clasico. . . chaqueta helly hansen cr"
+  },
+  {
+   "tienda": "Forum Sport",
+   "marca": "adidas",
+   "nombre": "adidas TERREX PRIMALOFT HYBRID INSULATION",
+   "precio": 97.99,
+   "antes": 139.99,
+   "descuento": 30,
+   "frio": 0.8,
+   "agua": 0.0,
+   "capucha": false,
+   "talla_m": "sí",
+   "talla_fuente": "selector",
+   "min_30_dias": 97.99,
+   "ref": "HF9287",
+   "puntos": 29.7,
+   "url": "https://www.forumsport.com/es-es/adidas-chaqueta-outdoor-hombre-terrex-primaloft-hybrid-insulation-hf9287-1000794266-p",
+   "texto": "para ti deslizarte en la pista mientras disfrutas de un paisaje blanco rodeado de naturaleza es una de las mejores sensaciones de la semana o incluso del mes. practica esqui alpino o nordico de la man"
   }
  ],
  "tiendas": {
   "Barrabes": {
-   "robots": 200,
+   "robots": 406,
    "listados": [
     {
      "url": "https://www.barrabes.com/chaquetas-fibra-hombre/c-13",
@@ -390,7 +408,7 @@
     ]
    ],
    "fichas_unicas": 248,
-   "de_mis_marcas": 71,
+   "de_mis_marcas": 73,
    "candidatas": 13,
    "sin_talla_en_listado": 1,
    "validas": 12,
@@ -403,58 +421,58 @@
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c",
      "codigo": 200,
-     "fichas": 95,
-     "con_precios": 88,
-     "exactas": 81
+     "fichas": 98,
+     "con_precios": 92,
+     "exactas": 83
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=2",
      "codigo": 200,
-     "fichas": 99,
-     "con_precios": 91,
-     "exactas": 86
+     "fichas": 104,
+     "con_precios": 96,
+     "exactas": 88
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=3",
      "codigo": 200,
-     "fichas": 89,
-     "con_precios": 86,
-     "exactas": 70
+     "fichas": 92,
+     "con_precios": 88,
+     "exactas": 76
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=4",
      "codigo": 200,
-     "fichas": 92,
-     "con_precios": 83,
-     "exactas": 69
+     "fichas": 87,
+     "con_precios": 79,
+     "exactas": 63
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c",
      "codigo": 200,
-     "fichas": 87,
-     "con_precios": 86,
-     "exactas": 70
+     "fichas": 88,
+     "con_precios": 87,
+     "exactas": 71
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=2",
      "codigo": 200,
-     "fichas": 106,
-     "con_precios": 104,
-     "exactas": 92
+     "fichas": 102,
+     "con_precios": 100,
+     "exactas": 88
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=3",
      "codigo": 200,
-     "fichas": 94,
-     "con_precios": 93,
-     "exactas": 80
+     "fichas": 92,
+     "con_precios": 91,
+     "exactas": 77
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=4",
      "codigo": 200,
-     "fichas": 97,
-     "con_precios": 95,
-     "exactas": 78
+     "fichas": 104,
+     "con_precios": 102,
+     "exactas": 84
     }
    ],
    "descartes": {
@@ -487,13 +505,13 @@
      "precio 57 €"
     ]
    ],
-   "fichas_unicas": 513,
-   "de_mis_marcas": 192,
-   "candidatas": 71,
+   "fichas_unicas": 526,
+   "de_mis_marcas": 196,
+   "candidatas": 72,
    "sin_talla_en_listado": 23,
    "validas": 34,
    "leidas": 40,
-   "sin_leer": 31
+   "sin_leer": 32
   },
   "Nike": {
    "robots": 200,
@@ -628,18 +646,6 @@
      "sin talla M"
     ],
     [
-     "https://www.hardloop.es/producto/59857-helly-hansen-sirdal-insulated-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/26607-helly-hansen-lifaloft-insulator-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/55447-columbia-pike-lake-ii-hooded-jacket-chaqueta-de-plumas-hombre",
-     "sin talla M"
-    ],
-    [
      "https://www.hardloop.es/producto/71982-columbia-puffect-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
      "sin talla M"
     ],
@@ -648,7 +654,19 @@
      "sin talla M"
     ],
     [
+     "https://www.hardloop.es/producto/59857-helly-hansen-sirdal-insulated-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/26607-helly-hansen-lifaloft-insulator-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
      "https://www.hardloop.es/producto/69793-columbia-powder-lite-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
+     "sin talla M"
+    ],
+    [
+     "https://www.hardloop.es/producto/55447-columbia-pike-lake-ii-hooded-jacket-chaqueta-de-plumas-hombre",
      "sin talla M"
     ],
     [
