@@ -1,15 +1,16 @@
-"""Paso 2 del rediseño: lee Barrabes, Forum Sport y Nike, filtra, puntúa y guarda el top 10. Solo stdlib.
-Además prueba el acceso a tiendas nuevas. No envía Telegram ni usa Apify: el resultado queda en state_parkas.json.
+"""Paso 3 del rediseño: lee ocho tiendas, filtra, puntúa y guarda el top 10. Solo stdlib.
+No envía Telegram ni usa Apify: el resultado queda en state_parkas.json.
 Respeta robots.txt, se identifica como bot y no insiste donde lo bloquean."""
 import gzip, html, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request, zlib
 from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 
 STATE_FILE = "state_parkas.json"
 UA = "NotificationBot/2.0 (alerta personal de precios; pocas lecturas al dia)"
 BOT = "notificationbot"
 FORCE = os.environ.get("FORCE") == "true"
-PAUSE_S, MAX_SECONDS = 3, 18 * 60
+PAUSE_S, MAX_SECONDS = 3, 12 * 60     # pausa entre lecturas de una misma tienda
 
 # Reglas acordadas
 MIN_PRICE, MAX_PRICE, MIN_DISCOUNT = 60, 130, 30
@@ -20,62 +21,80 @@ BRANDS = {"The North Face": r"the north face|\btnf\b", "Columbia": r"\bcolumbia\
           "adidas": r"\badidas\b", "Carhartt": r"\bcarhartt\b", "Nike": r"\bnike\b"}
 
 FORUM = "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/"
+HARD, ATMO = "https://www.hardloop.es/", "https://www.atmosferasport.es/"
+BERG = "https://www.bergfreunde.es/outlet/"
+SPSH = "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets"
+# ficha: patrón de enlace; texto: (inicio, fin) de la descripción visible cuando los datos traen poca
 SHOPS = {
     "Barrabes": {
         "listados": [f"https://www.barrabes.com/{x}" for x in (
             "chaquetas-fibra-hombre/c-13", "chaquetas-pluma-hombre/c-12", "chaquetas-esqui-hombre/c-1393",
             "chaquetas-impermeables-hombre/c-10", "chaquetas-montana-hombre/c-9")],
-        "ficha": r"(?:https://www\.barrabes\.com)?/[\w%.\-]+/product-\d+", "max": 30},
+        "ficha": r"(?:https://www\.barrabes\.com)?/[\w%.\-]+/product-\d+", "max": 25,
+        "texto": (r"Características (?=[a-z])", r"Opiniones Los clientes|Ventajas de comprar|Textil est[áa]ndar")},
     "Forum Sport": {
         "listados": [FORUM + c + p for c in ("chaqueta-impermeable-hombre-40334-c", "chaqueta-outdoor-hombre-40332-c")
-                     for p in ("", "?page=2", "?page=3")],
-        "ficha": r"(?:https://www\.forumsport\.com)?/es-es/[\w%.\-]+-\d{6,}-p(?![\w\-])", "max": 45,
-        "antes": True},              # aún no sé si el precio va antes o después del enlace: mira ambos lados
+                     for p in ("", "?page=2", "?page=3", "?page=4")],
+        "ficha": r"(?:https://www\.forumsport\.com)?/es-es/[\w%.\-]+-\d{6,}-p(?![\w\-])", "id": r"-(\d{6,})-p$", "max": 40},
     "Nike": {
         "listados": ["https://www.nike.com/es/w/hombre-ofertas-chaquetas-y-chalecos-3yaepz50r7yznik1"],
         "ficha": r"(?:https://www\.nike\.com)?/es/t/[\w%.\-]+/[A-Z0-9]{6}-\d{3}", "max": 12, "marca": "Nike"},
-}
-PROBES = {  # tienda: (listado, ficha o patrón para tomarla del listado)
-    "Hardloop": ("https://www.hardloop.es/productos/2326-columbia-rabejas",
-                 "https://www.hardloop.es/producto/118101-columbia-puffecttm-iv-hooded-jacket-chaqueta-de-fibra-sintetica-hombre"),
-    "Atmosfera Sport": ("https://www.atmosferasport.es/chaqueta-the-north-face-outlet-hombre-3211",
-                        "https://www.atmosferasport.es/the-north-face/chaqueta-de-esqui-the-north-face-descendant-azul-hombre-177592.html"),
-    "Trekkinn": ("https://www.tradeinn.com/trekkinn/en/columbia/347/m",
-                 "https://www.tradeinn.com/trekkinn/en/helly-hansen-banff-insulated-jacket/141144363/p"),
-    "SportsShoes": ("https://www.sportsshoes.com/es-es/products/mens/clothing/jackets", r"/es-es/product/[^\"'?#\s]+"),
-    "Blue Tomato": ("https://www.blue-tomato.com/es-ES/",
-                    "https://www.blue-tomato.com/es-ES/product/Columbia-Point+Park+II+Insulated+Chaqueta-736888"),
-    "Bergfreunde": ("https://www.bergfreunde.es/outlet/parkas/", r"https://www\.bergfreunde\.es/[a-z0-9\-]+-parka/"),
-    "Alltricks": ("https://www.alltricks.es/C-2112649-liquidacion-chaquetones-y-parkas", r"/F-\d+[^\"'?#\s]+"),
+    "Hardloop": {
+        "listados": [HARD + x for x in (
+            "productos/2326-columbia-rabejas", "productos/2326-columbia-rabejas?p=2", "productos/2326-columbia-rabejas?p=3",
+            "productos/3595-helly-hansen-rebajas", "productos/3595-helly-hansen-rebajas?p=2",
+            "productos/3595-helly-hansen-rebajas?p=3", "outlet/7902-parkas-ofertas", "outlet/7901-chaquetas-dobles-ofertas",
+            "outlet/7903-chaquetas-plumas-sinteticas-ofertas", "outlet/7905-chaquetas-esqui-ofertas")],
+        "ficha": r"(?:https://www\.hardloop\.es)?/producto/\d+-[\w%.\-]+", "max": 30, "vecinos": True, "debe": r"\bhombre\b",
+        "texto": (r"Contactar por mensaje", r"Nosotros también te recomendamos|La colección ")},
+    "Atmosfera Sport": {
+        "listados": [ATMO + x for x in ("chaqueta-the-north-face-outlet-hombre-3211", "outlet-chaquetas-esqui-y-snow-hombre-3711",
+                                        "outlet-plumas-hombre-3709", "outlet-abrigos-hombre-3706")],
+        "ficha": r"(?:https://www\.atmosferasport\.es)?/[\w\-]+/[\w%.\-]+-\d+\.html", "max": 20,
+        "texto": (r"Descripción|Características", r"también te puede|Productos relacionados|te recomendamos|Newsletter")},
+    "Bergfreunde": {
+        "listados": [BERG + f"marcas/{m}/{c}/para--hombre/" for c in ("chaquetas-de-invierno", "chaquetas-de-fibra-sintetica")
+                     for m in ("columbia", "helly-hansen", "the-north-face")]
+                    + [BERG + "parkas/para--hombre/", BERG + "chaquetas-de-esqui/para--hombre/"],
+        "ficha": r"(?:https://www\.bergfreunde\.es|(?<=[\"']))/(?:columbia|helly-hansen|the-north-face|adidas|carhartt|nike)-"
+                 r"[a-z0-9\-]+/", "max": 20,
+        "texto": (r"De un vistazo", r"Vista general de valoraciones|Nuestras valoraciones")},
+    "SportsShoes": {
+        "listados": [SPSH] + [f"{SPSH}?nxtPurl=EUR/mens/clothing/jackets&page={n}" for n in (2, 3, 4)],
+        "ficha": r"(?:https://www\.sportsshoes\.com)?/es-es/product/[a-z0-9]+/[\w%.\-]+", "max": 15},
+    "Trekkinn": {   # solo sirve si da precios en euros
+        "listados": ["https://www.tradeinn.com/trekkinn/es/columbia/347/m"],
+        "ficha": r"(?:https://www\.tradeinn\.com)?/trekkinn/es/[\w%.\-]+/\d+/p\b", "max": 4},
 }
 
 NOT_WANTED = re.compile(
-    r"\b(mujer|women|woman|wmns|dama|nin[oa]s?|kids?|junior|juvenil|infantil|chalecos?|vests?|gilet|pantalon\w*|pants?|"
+    r"\b(mujer|women\w*|woman|wmns|dama|nin[oa]s?|kids?|junior|juvenil|infantil|chalecos?|vests?|gilet|pantalon\w*|pants?|"
     r"botas?|zapat\w*|guantes?|softshell|forro polar|fleece|futurefleece|polar|sudadera|camiseta|chandal|futbol|golf|"
-    r"cortavientos|poncho|segunda mano|usad[oa])\b")
-NOISE = re.compile(r"\b(?:no (?:es |son )?(?:impermeable|waterproof)|(?:sin|no) (?:aislamiento|aislad\w+|relleno)|"
-                   r"(?:cremalleras?|bolsillos?|costuras?) impermeables?|"
+    r"cortavientos|poncho|running|ciclismo|padel|fitness|segunda mano|usad[oa]|refurbished|reacondicionad\w*)\b")
+NOISE = re.compile(r"\b(?:no (?:\w+ ){0,4}(?:impermeable|waterproof)|(?:sin|no) (?:aislamiento|aislad\w+|relleno)|"
+                   r"(?:cremalleras?|bolsillos?|costuras?) impermeables?|(?:donde|cuando) (?:el|la) (?:plumon|pluma)|"
                    r"(?:alternativa|similar|equivalente|parecid[oa]) (?:al?|a la) (?:plumon|plumas?)|"
-                   r"(?:sin|compatible con|para) (?:la )?capucha)\b")
+                   r"(?:sin|compatible con|para) (?:la )?capucha|capucha no)\b")
 DOWN = re.compile(r"\b(plumon|plumas?|plumifer\w*|down|goose)\b")
 SYNTH = re.compile(r"\b(insulat\w*|insulad\w*|aislamiento|aislante|aislad[oa]|primaloft|thermoball|thermarator|sherpa|"
-                   r"borreg\w*|3 ?(?:en|in) ?1|interchange|triclimate|acolchad\w*|guatead\w*|padded|puffer|puffect|"
+                   r"borreg\w*|chaqueta de invierno|3 ?(?:en|in) ?1|interchange|triclimate|acolchad\w*|guatead\w*|padded|puffer|puffect|"
                    r"rellen[oa]|fibra sintetica|synthetic|therma ?fit|climawarm|omni heat infinity|parka termica)\b")
 LINED = re.compile(r"\b(forro (?:interior )?(?:de )?(?:polar|fleece)|omni heat|windwall)\b")
 WATERPROOF = re.compile(r"\b(impermeable|waterproof|gore ?tex|dryvent|omni ?tech|helly ?tech|futurelight|outdry|"
                         r"storm ?fit adv|rain ?rdy|drypeak|1[05][ .]?000 ?mm)\b")
-REPELLENT = re.compile(r"\b(repelentes?|hidrorrepelente|resistentes? al agua|water ?(?:repellent|resistant)|hidrofug\w*|"
+REPELLENT = re.compile(r"\b(repelentes?|repelencia|deperlante|hidrofobic\w*|hidrorrepelente|resistentes? al agua|water ?(?:repellent|resistant)|hidrofug\w*|"
                        r"dwr|omni ?shield|rain defender|semi ?impermeable|repel)\b")
-HOOD = re.compile(r"\b(capucha|hood|hooded|hoody|hoodie|hdd|hd)\b")
+HOOD = re.compile(r"\b(capucha|hood|hooded|hoody|hoodie|hdd)\b")
+NO_HOOD = re.compile(r"\b(sin capucha|capucha no)\b")
 FILLER = set("""chaqueta parka abrigo anorak jacket jkt coat hombre men mens man m de para con y la el the new insulated ins
 impermeable insulada outdoor montana esqui hooded hoody hoodie hood hdd hd capucha columbia nike adidas carhartt helly
-hansen north face terrex tnf""".split())
+hansen north face terrex tnf trekking fibra sintetica plumas invierno doble dobles chaquetas""".split())
 
 NUM = r"(\d{1,3}(?:\.\d{3})+(?:,\d{2})?|\d{1,4}(?:[.,]\d{2})?)"
 PRICE = re.compile(rf"(?:€\s?{NUM}|{NUM}\s?(?:€|EUR\b))")
 LD = re.compile(r"<script[^>]*application/ld\+json[^>]*>(.*?)</script>", re.S | re.I)
-WALL = re.compile(r"captcha|access denied|request was blocked|just a moment|one moment, please|verify you are human|"
-                  r"unusual traffic|verificaci[oó]n de seguridad", re.I)
+VARIANT = re.compile(r"data-variant-full-data='([^']*)'")          # Forum Sport: color, tallas con stock y precio
+BAD = re.compile(r"disabled|agotad|out-?of|unavailable|not-?avail|no-?avail|no-?disp|no-?stock|sin-?stock|sold|inactiv", re.I)
 SIZES = re.compile(r"(?<![\w'’.])(?:XXS|XS|S|M|L|XL|XXL|XXXL|[2-5]XL)(?![\w'’.])")
 
 
@@ -181,12 +200,18 @@ def brand_of(text):
     return next((b for b, rx in BRANDS.items() if re.search(rx, t)), None)
 
 
-def traits(text):
-    """(frío 0-1, agua 0-1, capucha) según nombre, enlace y descripción de la tienda."""
-    raw = norm(text)
-    t = NOISE.sub(" ", raw)
-    cold = 1.0 if DOWN.search(t) else .8 if SYNTH.search(t) else .4 if LINED.search(t) else 0.0
-    return cold, 1.0 if WATERPROOF.search(t) else .5 if REPELLENT.search(t) else 0.0, bool(HOOD.search(t))
+def traits(name, slug, desc):
+    """(frío 0-1, agua 0-1, capucha). La categoría de la tienda no basta para llamar impermeable a una prenda."""
+    title, body = NOISE.sub(" ", norm(f"{name} {slug}")), NOISE.sub(" ", norm(desc))
+    both = f"{title} {body}"
+    cold = (1.0 if DOWN.search(title) or DOWN.search(body) and not SYNTH.search(both) else
+            .8 if SYNTH.search(both) else .4 if LINED.search(both) else 0.0)
+    category = "impermeable" in title
+    title = title.replace("impermeable", " ")
+    dry = (1.0 if WATERPROOF.search(f"{title} {body}") else
+           .5 if category or REPELLENT.search(f"{title} {body}") else 0.0)
+    hood = bool(HOOD.search(title) or HOOD.search(body) and not NO_HOOD.search(norm(desc)))
+    return cold, dry, hood
 
 
 def score(price, disc, cold, dry, hood):
@@ -196,8 +221,13 @@ def score(price, disc, cold, dry, hood):
 
 
 # ---------- Listados ----------
+def item_id(url, shop):
+    m = re.search(shop["id"], url) if shop.get("id") else None
+    return m.group(1) if m else url
+
+
 def listing_items(text, shop, base):
-    """Fichas del listado con los precios que las rodean: (precio, antes, lado). La ficha confirma después."""
+    """Fichas del listado con sus precios (precio, antes) y tallas. La ficha confirma después."""
     text, hits = text.replace("\\/", "/"), []
     for m in re.finditer(shop["ficha"], text):
         url = urllib.parse.urljoin(base, m.group(0))
@@ -207,18 +237,20 @@ def listing_items(text, shop, base):
             hits.append([m.start(), m.end(), url])
     out = {}
     for i, (a, b, url) in enumerate(hits):
-        prev_end = hits[i - 1][1] if i else max(0, a - 8000)
-        next_start = hits[i + 1][0] if i + 1 < len(hits) else b + 15000
-        inside, after = visible(text[a:b]), visible(text[b:min(next_start, b + 15000)])
-        before = visible(text[max(prev_end, a - 8000):a]) if shop.get("antes") else ""
-        it = out.setdefault(url, {"url": url, "pares": [], "tallas": []})
-        it["pares"] += [(*p, side) for side, ps in (("dentro", pairs(inside)[:1]), ("despues", pairs(after)[:1]),
-                                                    ("antes", pairs(before)[-1:])) for p in ps]
-        for part in (inside, after):
+        end = min(hits[i + 1][0] if i + 1 < len(hits) else b + 15000, b + 15000)
+        it = out.setdefault(item_id(url, shop), {"url": url, "pares": [], "tallas": [], "exacto": False})
+        for part in (visible(text[a:b]), visible(text[b:end])):
+            it["pares"] += pairs(part)[:1]
             ps = list(PRICE.finditer(part))
             if ps and not it["tallas"]:
                 lead = re.match(rf"\W*(?:(?:{SIZES.pattern})\W+)+", part[ps[min(1, len(ps) - 1)].end():] + " ")
                 it["tallas"] = SIZES.findall(lead.group(0)) if lead else []
+    for m in VARIANT.finditer(text):
+        f = html.unescape(m.group(1)).split("#->")
+        if len(f) > 6 and re.search(shop["ficha"], f[1]):
+            url = urllib.parse.urljoin(base, f[1].strip())
+            out[item_id(url, shop)] = {"url": url, "pares": pairs(visible(" ".join(f[6:])))[:1], "exacto": True,
+                                       "tallas": [x.strip().upper() for x in f[3].split(";") if x.strip()]}
     return list(out.values())
 
 
@@ -248,13 +280,14 @@ def kind(o, *names):
 
 
 def offers_of(o, size=None, code=None):
-    """Aplana ofertas de Product / ProductGroup como (talla, precio, en stock, código)."""
+    """Aplana ofertas de Product / ProductGroup: (talla, precio, stock sí/no/None, código, moneda, precio anterior)."""
     out = []
     if not isinstance(o, dict):
         return out
     s = o.get("size")
     s = s.get("name") if isinstance(s, dict) else s
-    size = str(s).strip().upper() if isinstance(s, (str, int)) else size
+    m = SIZES.search(str(s).upper()) if isinstance(s, (str, int)) else re.search(rf"[|/]\s*({SIZES.pattern})\s*$", str(o.get("name") or ""))
+    size = m.group(0).strip("|/ ") if m else size
     code = " ".join(str(o.get(k) or "") for k in ("sku", "mpn", "@id", "url")) + " " + (code or "")
     offers = o.get("offers") or []
     for f in offers if isinstance(offers, list) else [offers]:
@@ -263,36 +296,66 @@ def offers_of(o, size=None, code=None):
             if kind(f, "AggregateOffer") and inner:
                 out += offers_of({"offers": inner}, size, code)
                 continue
-            spec = f.get("priceSpecification")
-            spec = spec[0] if isinstance(spec, list) and spec else spec
-            price = number(f.get("price") or f.get("lowPrice") or (spec.get("price") if isinstance(spec, dict) else None))
+            spec = f.get("priceSpecification") or []
+            spec = [x for x in (spec if isinstance(spec, list) else [spec]) if isinstance(x, dict)]
+            now = [x for x in spec if not re.search(r"List|Strike|SRP|MSRP", str(x.get("priceType") or ""))]
+            was = [number(x.get("price")) for x in spec if x not in now]
+            price = number(f.get("price") or f.get("lowPrice") or (now[0].get("price") if now else None))
             av = str(f.get("availability") or "")
-            out.append((size, price, not re.search(r"OutOfStock|SoldOut|Discontinued", av, re.I), code))
+            out.append((size, price, None if not av else not re.search(r"OutOfStock|SoldOut|Discontinued", av, re.I), code,
+                        str(f.get("priceCurrency") or (now[0].get("priceCurrency") if now else "") or "EUR"), was[0] if was else None))
     variants = o.get("hasVariant") or []
     for v in variants if isinstance(variants, list) else [variants]:
         out += offers_of(v, size, code)
     return out
 
 
-def size_status(text, offers, listed):
-    """(sí / no / sin confirmar, de dónde sale)."""
-    sized = {s: any(ok for z, _, ok, _ in offers if z == s) for s in {o[0] for o in offers if o[0]}}
-    if sized and any(SIZES.fullmatch(s) for s in sized):
+def html_sizes(text):
+    """Tallas del HTML: [(talla, agotada, posición)] en opciones, botones o etiquetas."""
+    out = []
+    for m in re.finditer(r"<option\b([^>]*)>([^<]*)</option>", text, re.I):
+        t = html.unescape(m.group(2)).strip()
+        z = re.match(rf"(?:EU |Talla )?({SIZES.pattern})(?=$|\s*[-–|(/])", t)
+        if z:
+            out.append((z.group(1), bool(BAD.search(m.group(1)) or re.search(r"agotad|sin stock|no disponible|sold out|alerta", t, re.I)), m.start()))
+    if out:
+        return out, True
+    out = []
+    for m in re.finditer(rf"<(?!td|th|option)(\w+)\b[^>]*>\s*({SIZES.pattern})\s*</", text):
+        near = re.split(r"</", text[max(0, m.start() - 200):m.start()])[-1] + m.group(0)
+        out.append((m.group(2), bool(BAD.search(near)), m.start()))
+    return out, False
+
+
+def size_status(text, offers, item):
+    """(sí / no / sin confirmar, de dónde sale). Ante la duda, no la da por disponible."""
+    sized = {}
+    for o in offers:
+        if o[0] and o[2] is not None:
+            sized[o[0]] = sized.get(o[0], False) or o[2]
+    if sized:
         return ("sí" if sized.get(SIZE) else "no"), "datos"
-    found = []
+    if item["exacto"]:
+        return ("sí" if SIZE in item["tallas"] else "no"), "listado"
+    found, select = html_sizes(text)
+    if select:
+        mine = [bad for z, bad, _ in found if z == SIZE]
+        return ("sí" if mine and not all(mine) else "no"), "selector"
+    if item["tallas"]:
+        return ("sí" if SIZE in item["tallas"] else "no"), "listado"
+    states = []
     for m in re.finditer(rf'"(?:label|localizedLabel|size|sizeName|talla)"\s*:\s*"{SIZE}"[^{{}}]{{0,300}}', text):
         st = re.search(r'"(?:status|availability|inStock|available|hasStock)"\s*:\s*"?(\w+)', m.group(0))
         if st:
-            found.append(st.group(1).lower() in ("active", "true", "instock", "available", "low"))
-    if found:
-        return ("sí" if any(found) else "no"), "json"
-    if listed:
-        return ("sí" if SIZE in listed else "no"), "listado"
-    marks = []
-    for m in re.finditer(rf"<(?!td|th)(\w+)\b[^>]*>\s*{SIZE}\s*</", text):
-        near = re.split(r"</", text[max(0, m.start() - 200):m.start()])[-1] + m.group(0)
-        marks.append(not re.search(r"disabled|agotad|out-?of|unavailable|no-?stock|sin-?stock|sold", near, re.I))
-    return (("sí" if any(marks) else "no"), "html") if marks else ("sin confirmar", None)
+            states.append(st.group(1).lower() in ("active", "true", "instock", "available", "low"))
+    if states:
+        return ("sí" if any(states) else "no"), "json"
+    mine, others = [b for z, b, _ in found if z == SIZE], {z for z, _, _ in found if z != SIZE}
+    if any(mine) or not mine and len(others) >= 2:
+        return "no", "html"
+    if mine and any(b for _, b, _ in found):      # la página marca las agotadas y la M no lo está
+        return "sí", "html"
+    return "sin confirmar", None
 
 
 def old_price(text, vis, price, hints):
@@ -302,51 +365,101 @@ def old_price(text, vis, price, hints):
     for m in re.finditer(r'"(?:fullPrice|initialPrice|listPrice|originalPrice|oldPrice)"\s*:\s*"?([\d.]+)', text):
         if price < (number(m.group(1)) or 0) < price * 6:
             return number(m.group(1))
-    near = [o for p, o in pairs(vis) + [h[:2] for h in hints] if abs(p - price) < .02]
-    return near[0] if near else None
+    near = [o for p, o in pairs(vis) + list(hints) if abs(p - price) < .02]
+    # "a partir de": el listado da el precio de la variante más barata, pero el PVP es el mismo
+    return near[0] if near else next((o for p, o in hints if p <= price < o), None)
+
+
+def detail(vis, shop, name, short):
+    """Texto descriptivo visible de la ficha, sin menús ni productos recomendados."""
+    first, last = shop.get("texto", (None, None))
+    start = re.search(first, vis) if first else None
+    if start:
+        a = start.end()
+    elif short:                         # sin marca conocida: desde el primer precio tras el título
+        m = PRICE.search(vis, max(0, vis.find(name[-25:])))
+        a = m.end() if m else 0
+    else:
+        return ""
+    end = re.search((last + "|" if last else "") + r"te recomendamos|también te puede|Productos (?:relacionados|similares)|Newsletter",
+                    vis[a:])
+    return vis[a:a + min(end.start() if end else 3000, 5000)]
+
+
+def short_name(name, brand):
+    parts = [x.strip() for x in re.split(r" [-|] ", name)]
+    return " ".join(parts[:2]) if norm(parts[0]) == norm(brand) and len(parts) > 1 else parts[0]
 
 
 def read_product(item, shop_name, shop, text):
     """Devuelve (oferta, None) o (None, motivo de descarte)."""
-    url, nodes = item["url"], ld_nodes(text)
-    main = next((n for n in nodes if kind(n, "ProductGroup")), None) or next((n for n in nodes if kind(n, "Product")), None)
-    if not main:
+    url, nodes, vis = item["url"], ld_nodes(text), visible(text)
+    main = next((n for n in nodes if kind(n, "ProductGroup")), None) or next((n for n in nodes if kind(n, "Product")), None) or {}
+    name = main.get("name") or visible(" ".join(re.findall(r"(?is)<h1\b.*?</h1>", text)[:1]))
+    name = re.sub(r"\s+", " ", html.unescape(html.unescape(str(name or "")))).strip()
+    if not name:
         return None, "sin datos de producto"
-    name = re.sub(r"\s+", " ", html.unescape(html.unescape(str(main.get("name") or "")))).strip()
     b = main.get("brand")
-    slug = urllib.parse.unquote(urllib.parse.urlsplit(url).path).replace("-", " ")
+    slug = urllib.parse.unquote(urllib.parse.urlsplit(url).path).replace("-", " ").replace("/", " ")
     brand = shop.get("marca") or brand_of(b.get("name") if isinstance(b, dict) else b) or brand_of(f"{name} {slug}")
     if not brand:
         return None, "otra marca"
-    if NOT_WANTED.search(norm(f"{name} {slug}")):
+    gender = " ".join(str(n.get("suggestedGender") or "") for n in nodes if kind(n, "PeopleAudience"))
+    if NOT_WANTED.search(norm(f"{name} {slug}")) or "Female" in gender and "Male" not in gender.replace("Female", ""):
         return None, "otro tipo de prenda"
     offers = offers_of(main)
-    code = url.rsplit("/", 1)[-1]
+    code = url.rstrip("/").rsplit("/", 1)[-1]
     offers = [o for o in offers if code in o[3]] or offers
-    if offers and not any(o[2] for o in offers):
+    if offers and all(o[2] is False for o in offers):
         return None, "agotado"
-    live = [o for o in offers if o[2] and o[1]]
-    price = min((o[1] for o in live if o[0] == SIZE), default=None) or min((o[1] for o in live), default=None)
+    money = {o[4] for o in offers if o[1]}
+    if money and "EUR" not in money:
+        return None, "precio en " + "/".join(sorted(money))
+    live = [o for o in offers if o[2] is not False and o[1]]
+    mine = [o for o in live if o[0] == SIZE] or live
+    best = min(mine, key=lambda o: o[1]) if mine else None
+    if best:
+        price = best[1]
+    else:                               # sin datos estructurados: primer precio tras el título
+        i = max(0, vis.find(name[-25:]))
+        i = vis.find("Precio actual", i) if "Precio actual" in vis[i:] else i
+        m = PRICE.search(vis, i)
+        price = number(m.group(1) or m.group(2)) if m else None
     if not price:
         return None, "sin precio"
-    vis = visible(text)
-    old = old_price(text, vis, price, item["pares"])
+    old = (best[5] if best and best[5] and best[5] > price else None) or old_price(text, vis, price, item["pares"])
     if not MIN_PRICE <= price <= MAX_PRICE:
         return None, f"precio {price:.0f} €"
-    if discount(price, old) < MIN_DISCOUNT:
-        return None, f"descuento {discount(price, old)} %"
-    size, source = size_status(text, offers, item["tallas"])
+    disc = discount(price, old)
+    if disc < MIN_DISCOUNT:
+        return None, f"descuento {disc} %"
+    size, source = size_status(text, offers, item)
     if size == "no":
         return None, "sin talla M"
-    cold, dry, hood = traits(f"{name} {slug} {main.get('description') or ''}")
+    desc = str(main.get("description") or "")
+    desc = f"{desc} {detail(vis, shop, name, len(desc) < 150)}"
+    cold, dry, hood = traits(name, slug, desc)
     if cold < MIN_COLD:
         return None, "sin abrigo"
-    disc = discount(price, old)
     low = re.search(rf"menor (?:de los )?[úu]ltimos 30 d[ií]as:?\s*{NUM}\s?€", vis, re.I)
-    return {"tienda": shop_name, "marca": brand, "nombre": name, "precio": price, "antes": old, "descuento": disc,
-            "frio": cold, "agua": dry, "capucha": hood, "talla_m": size, "talla_fuente": source,
-            "min_30_dias": number(low.group(1)) if low else None,
-            "puntos": score(price, disc, cold, dry, hood), "url": url}, None
+    ref = re.match(r"[A-Z0-9]{5,}", str(main.get("mpn") or "").upper())
+    return {"tienda": shop_name, "marca": brand, "nombre": short_name(name, brand), "precio": price, "antes": old,
+            "descuento": disc, "frio": cold, "agua": dry, "capucha": hood, "talla_m": size, "talla_fuente": source,
+            "min_30_dias": number(low.group(1)) if low else None, "ref": ref.group(0) if ref else None,
+            "puntos": score(price, disc, cold, dry, hood), "url": url, "texto": norm(desc)[:500]}, None
+
+
+def wanted(it, shop):
+    it["slug"] = urllib.parse.unquote(urllib.parse.urlsplit(it["url"]).path).replace("-", " ").replace("/", " ")
+    slug = norm(it["slug"])
+    return bool((shop.get("marca") or brand_of(slug)) and not NOT_WANTED.search(slug)
+                and (not shop.get("debe") or re.search(shop["debe"], slug)))
+
+
+def candidate(it):
+    good = [p for p in it["pares"] if fits(*p)]
+    it["orden"] = max((score(p, discount(p, o), *traits("", it["slug"], "")) for p, o in good), default=0)
+    return bool(good)
 
 
 def read_shop(name, shop, deadline):
@@ -357,125 +470,91 @@ def read_shop(name, shop, deadline):
         return [], info
     items = {}
     for url in shop["listados"]:
+        if time.time() > deadline:
+            info["error"] = "se acabó el tiempo"; break
         if not rp.ok(url):
             info["listados"].append({"url": url, "motivo": "robots.txt no lo permite"}); continue
         time.sleep(PAUSE_S)
         code, final, text, err = fetch(url)
         found = listing_items(text, shop, final) if code == 200 else []
-        info["listados"].append({"url": url, "codigo": code, "fichas": len(found),
-                                 "con_precios": sum(bool(i["pares"]) for i in found), **({"error": err} if err else {})})
-        if found and "muestra" not in info:      # para afinar el lector si algo no cuadra
-            i = text.replace("\\/", "/").find(urllib.parse.urlsplit(found[len(found) // 2]["url"]).path)
-            info["muestra"] = re.sub(r"\s+", " ", text[max(0, i - 700):i + 1500])
+        row = {"url": url, "codigo": code, "fichas": len(found), "con_precios": sum(bool(i["pares"]) for i in found)}
+        if any(i["exacto"] for i in found):
+            row["exactas"] = sum(i["exacto"] for i in found)
+        if err or not found:
+            row["texto"] = err or visible(text)[:200]
+        info["listados"].append(row)
         for it in found:
-            cur = items.setdefault(it["url"], it)
-            if cur is not it:
+            k = item_id(it["url"], shop)
+            cur = items.get(k)
+            if not cur or it["exacto"]:
+                items[k] = it
+            elif not cur["exacto"]:
                 cur["pares"] += it["pares"]
                 cur["tallas"] = cur["tallas"] or it["tallas"]
-    info["fichas_unicas"] = len(items)
-    mine = []
-    for it in items.values():
-        slug = urllib.parse.unquote(urllib.parse.urlsplit(it["url"]).path).replace("-", " ")
-        if (shop.get("marca") or brand_of(slug)) and not NOT_WANTED.search(norm(slug)):
-            it["slug"] = slug
-            mine.append(it)
-    info["de_mis_marcas"] = len(mine)
+    mine = [it for it in items.values() if wanted(it, shop)]
     priced = any(i["pares"] for i in mine)
-    cand = [i for i in mine if any(fits(*p[:2]) for p in i["pares"])] if priced else mine
+    cand = [i for i in mine if candidate(i) or not priced]
     no_size = [i for i in cand if i["tallas"] and SIZE not in i["tallas"]]
-    cand = [i for i in cand if i not in no_size]
-    for i in cand:
-        good = [p[:2] for p in i["pares"] if fits(*p[:2])]
-        i["orden"] = max((score(p, discount(p, o), *traits(i["slug"])) for p, o in good), default=0)
-    cand.sort(key=lambda i: -i["orden"])
-    info["candidatas"], info["sin_talla_en_listado"] = len(cand), len(no_size)
-    deals, why, sides = [], Counter(), Counter()
-    for it in cand[:shop["max"]]:
+    queue = sorted((i for i in cand if i not in no_size), key=lambda i: -i["orden"])
+    info.update(fichas_unicas=len(items), de_mis_marcas=len(mine), candidatas=len(queue), sin_talla_en_listado=len(no_size))
+    deals, why, read = [], Counter(), 0
+    while queue and read < shop["max"]:
+        it = queue.pop(0)
         if time.time() > deadline:
             info["error"] = "se acabó el tiempo"; break
         if not rp.ok(it["url"]):
             why["robots.txt no lo permite"] += 1; continue
         time.sleep(PAUSE_S)
-        code, _, text, err = fetch(it["url"])
-        if code == 200 and "muestra_ficha" not in info:
-            info["muestra_ficha"] = [json.dumps(n, ensure_ascii=False)[:3000] for n in ld_nodes(text)
-                                     if kind(n, "Product", "ProductGroup")][:1]
+        code, final, text, err = fetch(it["url"])
+        read += 1
         try:
             deal, reason = read_product(it, name, shop, text) if code == 200 else (None, f"respuesta {code or err}")
         except Exception as e:  # noqa: una ficha rara no detiene el resto
             deal, reason = None, f"error {type(e).__name__}: {e}"[:120]
         if deal:
             deals.append(deal)
-            sides.update({s for p, _, s in it["pares"] if abs(p - deal["precio"]) < .02})
         else:
-            why[reason.split()[0] + " fuera de rango" if reason.startswith(("precio", "descuento")) else reason] += 1
+            why[reason.split()[0] + " fuera de rango" if reason.startswith(("precio ", "descuento ")) and "en " not in reason else reason] += 1
             info["ejemplos"].append([it["url"], reason])
-    info["descartes"], info["validas"], info["lado_precio"] = dict(why), len(deals), dict(sides)
-    info["ejemplos"] = info["ejemplos"][:25]
+        if deal and deal["talla_m"] != "sí" and "muestra_tallas" not in info:       # para afinar el lector
+            at = [i for z, _, i in html_sizes(text)[0] if z == SIZE]
+            info["muestra_tallas"] = [it["url"]] + [re.sub(r"\s+", " ", text[max(0, i - 500):i + 500]) for i in at[:2]]
+        if code == 200 and "muestra_ficha" not in info:
+            info["muestra_ficha"] = [json.dumps(n, ensure_ascii=False)[:1500] for n in ld_nodes(text)
+                                     if kind(n, "Product", "ProductGroup")][:1]
+        if shop.get("vecinos") and code == 200:                 # las recomendadas traen precio y son del mismo tipo
+            for n in listing_items(text, shop, final):
+                k = item_id(n["url"], shop)
+                if k not in items:
+                    items[k] = n
+                    if wanted(n, shop) and candidate(n):
+                        queue.append(n)
+                        info["por_recomendadas"] = info.get("por_recomendadas", 0) + 1
+            queue.sort(key=lambda i: -i["orden"])
+    info.update(descartes=dict(why), validas=len(deals), leidas=read, sin_leer=len(queue), ejemplos=info["ejemplos"][:20])
     return deals, info
 
 
 # ---------- Selección ----------
-def model_key(d):
+def model_keys(d):
+    """Claves del modelo: referencia del fabricante y primeras palabras del nombre."""
     words = [w for w in norm(d["nombre"]).split() if w not in FILLER]
-    return d["marca"], " ".join(words[:2]), d["frio"], d["agua"]
+    keys = {(d["marca"], " ".join(words[:2]), bool(re.search(r"3 ?en ?1|interchange|triclimate", norm(d["nombre"]))))}
+    return keys | ({(d["marca"], "ref", d["ref"])} if d.get("ref") else set())
 
 
 def pick(deals):
     """Mejor oferta por modelo; primero talla M confirmada; máximo 5 por marca."""
     order, seen, per_brand, out = sorted(deals, key=lambda d: (d["talla_m"] != "sí", -d["puntos"], d["precio"])), set(), Counter(), []
     for d in order:
-        k = model_key(d)
-        if k in seen:
+        keys = model_keys(d)
+        if keys & seen:
             continue
-        seen.add(k)
+        seen |= keys
         if per_brand[d["marca"]] < MAX_PER_BRAND:
             per_brand[d["marca"]] += 1
             out.append(d)
     return out[:TOP], out[TOP:TOP + 15]
-
-
-# ---------- Prueba de acceso a tiendas nuevas ----------
-def probe(url, rp):
-    if not rp.ok(url):
-        return {"ok": False, "motivo": "robots.txt no lo permite", "url": url}, ""
-    code, final, text, err = fetch(url)
-    vis = visible(text)
-    found, prods = pairs(vis), [n for n in ld_nodes(text) if kind(n, "Product", "ProductGroup")]
-    wall = bool(WALL.search(vis[:3000])) and not found
-    out = {"ok": code == 200 and bool(found or prods or PRICE.search(vis)) and not wall, "url": url, "codigo": code,
-           "bytes": len(text), "parejas_precio": len(found), "fichas_jsonld": len(prods)}
-    if err:
-        out["error"] = err
-    if not out["ok"]:
-        out["motivo"] = "muro anti-bots" if wall else f"respuesta {code}" if code != 200 else "sin precios en el HTML"
-        out["texto"] = vis[:200]
-        return out, text
-    if prods:
-        out["producto"] = json.dumps(prods[0], ensure_ascii=False)[:900]
-    m = PRICE.search(vis)
-    if m:
-        out["muestra"] = vis[max(0, m.start() - 200):m.start() + 200]
-    return out, text
-
-
-def probe_shop(listing, product):
-    code, rp = robots_for(listing)
-    if not rp:
-        return {"robots": code, "ok": False, "motivo": f"robots.txt no responde ({code})"}
-    time.sleep(PAUSE_S)
-    first, text = probe(listing, rp)
-    r = {"robots": code, "listado": first}
-    if not product.startswith("https://www") or "\\" in product:       # patrón: tomar una ficha del listado
-        m = re.search(product, text)
-        product = urllib.parse.urljoin(listing, m.group(0)) if m else None
-    if product:
-        time.sleep(PAUSE_S)
-        r["ficha"], _ = probe(product, rp)
-    else:
-        r["ficha"] = {"ok": False, "motivo": "no encontré una ficha en el listado"}
-    r["ok"] = first["ok"] and r["ficha"]["ok"]
-    return r
 
 
 # ---------- Principal ----------
@@ -485,36 +564,31 @@ def main():
             prev = json.load(f)
     except (FileNotFoundError, ValueError):
         prev = {}
-    if prev.get("paso") == 2 and not FORCE:
-        print("El paso 2 ya se ejecutó. Usa 'Run workflow' para repetirlo."); return
-    deadline, deals, shops, access = time.time() + MAX_SECONDS, [], {}, {}
-    for name, shop in SHOPS.items():
+    if prev.get("paso") == 3 and not FORCE:
+        print("El paso 3 ya se ejecutó. Usa 'Run workflow' para repetirlo."); return
+    deadline, deals, shops = time.time() + MAX_SECONDS, [], {}
+
+    def safe(name):
         try:
-            found, shops[name] = read_shop(name, shop, deadline)
+            return read_shop(name, SHOPS[name], deadline)
         except Exception as e:  # noqa: una tienda caída no detiene el resto
-            found, shops[name] = [], {"error": f"{type(e).__name__}: {e}"[:200]}
-        deals += found
-        i = shops[name]
-        print(f"{name:12} fichas {i.get('fichas_unicas', 0)} | de mis marcas {i.get('de_mis_marcas', 0)} | "
-              f"candidatas {i.get('candidatas', 0)} | válidas {i.get('validas', 0)} | {i.get('descartes') or ''} {i.get('error', '')}")
+            return [], {"error": f"{type(e).__name__}: {e}"[:200]}
+
+    with ThreadPoolExecutor(len(SHOPS)) as pool:            # tiendas en paralelo; cada una, de a una página
+        for name, (found, i) in zip(SHOPS, pool.map(safe, SHOPS)):
+            deals += found
+            shops[name] = i
+            print(f"{name:16} fichas {i.get('fichas_unicas', 0)} | de mis marcas {i.get('de_mis_marcas', 0)} | candidatas "
+                  f"{i.get('candidatas', 0)} | válidas {i.get('validas', 0)} | {i.get('descartes') or ''} {i.get('error', '')}")
     top, rest = pick(deals)
     print(f"\nTOP {len(top)} (talla {SIZE}, {MIN_PRICE}-{MAX_PRICE} €, desde -{MIN_DISCOUNT} %)")
     for n, d in enumerate(top, 1):
         dry = {1.0: "impermeable", .5: "semi impermeable"}.get(d["agua"], "sin dato de lluvia")
         print(f"{n:2}. {d['puntos']:5} | {d['precio']:.2f} € (-{d['descuento']} %) | {d['marca']} | {d['nombre']} | frío {d['frio']} | "
               f"{dry} | {'capucha' if d['capucha'] else 'sin capucha'} | talla M: {d['talla_m']} | {d['tienda']}\n    {d['url']}")
-    print("\nAcceso a tiendas nuevas")
-    for name, (listing, product) in PROBES.items():
-        try:
-            access[name] = probe_shop(listing, product)
-        except Exception as e:  # noqa
-            access[name] = {"ok": False, "motivo": f"{type(e).__name__}: {e}"[:200]}
-        a = access[name]
-        print(f"{name:16} " + (a.get("motivo") or " | ".join(
-            f"{k}: {'OK' if a[k]['ok'] else a[k].get('motivo')}" for k in ("listado", "ficha"))))
     with open(STATE_FILE, "w") as f:
-        json.dump({"paso": 2, "fecha": datetime.now(timezone.utc).isoformat(), "top": top, "siguientes": rest,
-                   "tiendas": shops, "acceso": access}, f, ensure_ascii=False, indent=1)
+        json.dump({"paso": 3, "fecha": datetime.now(timezone.utc).isoformat(), "top": top, "siguientes": rest,
+                   "tiendas": shops}, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
