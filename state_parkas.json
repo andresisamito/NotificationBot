@@ -1,12 +1,7 @@
 {
  "enviado": "2026-12-24",
- "fecha": "2026-12-23T23:21:22.610563+00:00",
+ "fecha": "2026-12-24T14:09:01.166624+00:00",
  "lista": [
-  {
-   "url": "https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris-119270.html",
-   "clave": "the north face snow build",
-   "precio": 80.0
-  },
   {
    "url": "https://www.sportsshoes.com/es-es/product/adi19520/adidas-terrex-multi-insulated-chaqueta-de-trekking-para-hombre",
    "clave": "adidas multi",
@@ -28,7 +23,7 @@
    "precio": 98.99
   },
   {
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-lake-22-ii-down-hooded-jacket-2086294-1001056700-p",
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-lake-22-ii-down-hooded-jacket-2086294-1001025226-p",
    "clave": "columbia lake 22",
    "precio": 91.19
   },
@@ -38,14 +33,19 @@
    "precio": 105.39
   },
   {
+   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-outdoor-hombre-sirdal-insulator-jacket-62990-1000656451-p",
+   "clave": "helly hansen sirdal insulator",
+   "precio": 89.24
+  },
+  {
    "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-insulada-hombre-vancouver-ins-rain-jacket-54484-1001110693-p",
    "clave": "helly hansen vancouver rain",
    "precio": 103.48
   },
   {
-   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-outdoor-hombre-sirdal-insulator-jacket-63450-1001110696-p",
-   "clave": "helly hansen sirdal insulator",
-   "precio": 89.69
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-inner-limits-insulated-jacket-2174214-1001105103-p",
+   "clave": "columbia inner limits",
+   "precio": 103.69
   },
   {
    "url": "https://www.forumsport.com/es-es/adidas-chaqueta-outdoor-hombre-multi-hyb-jkt-ir7884-1000929859-p",
@@ -54,24 +54,6 @@
   }
  ],
  "top": [
-  {
-   "tienda": "Atmosfera Sport",
-   "marca": "The North Face",
-   "nombre": "Chaqueta de Snow The North Face Build Up Hombre Clay Gris",
-   "precio": 80.0,
-   "antes": 200.0,
-   "descuento": 60,
-   "frio": 0.3,
-   "agua": 1.0,
-   "capucha": true,
-   "talla_m": "sí",
-   "talla_fuente": "datos",
-   "min_30_dias": null,
-   "ref": null,
-   "puntos": 77.4,
-   "url": "https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-clay-gris-119270.html",
-   "texto": "compra online chaqueta de snow the north face build up hombre clay gris en atmosfera sport con los mejores precios del mercado . . completa tu look valoraciones descripcion la chaqueta de snow the nor"
-  },
   {
    "tienda": "SportsShoes",
    "marca": "adidas",
@@ -147,7 +129,7 @@
   {
    "tienda": "Forum Sport",
    "marca": "Columbia",
-   "nombre": "Columbia LAKE 22 II DOWN",
+   "nombre": "Columbia LAKE 22 II",
    "precio": 91.19,
    "antes": 149.99,
    "descuento": 39,
@@ -155,11 +137,11 @@
    "agua": 0.5,
    "capucha": true,
    "talla_m": "sí",
-   "talla_fuente": "listado",
-   "min_30_dias": 86.99,
+   "talla_fuente": "selector",
+   "min_30_dias": 89.99,
    "ref": "2086294",
    "puntos": 61.6,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-lake-22-ii-down-hooded-jacket-2086294-1001056700-p",
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-outdoor-hombre-lake-22-ii-down-hooded-jacket-2086294-1001025226-p",
    "texto": "la chaqueta con capucha columbia lake 22 ii ha sido fabricada con un exterior resistente al agua y un aislamiento con relleno de plumon 650 cuins plumon certificado rds para protegerte de las bajas te"
   },
   {
@@ -183,6 +165,24 @@
   {
    "tienda": "Forum Sport",
    "marca": "Helly Hansen",
+   "nombre": "Helly Hansen SIRDAL INSULATOR",
+   "precio": 89.24,
+   "antes": 149.99,
+   "descuento": 41,
+   "frio": 0.8,
+   "agua": 0.5,
+   "capucha": true,
+   "talla_m": "sí",
+   "talla_fuente": "selector",
+   "min_30_dias": 83.99,
+   "ref": "62990",
+   "puntos": 60.1,
+   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-outdoor-hombre-sirdal-insulator-jacket-62990-1000656451-p",
+   "texto": "chaqueta helly hansen sirdal muy versatil que puedes usar en multitud de actividades gracias a una combinacion de calidez y peso ligero que ofrece su aislamiento reciclado ecoloft air sr. incluye term"
+  },
+  {
+   "tienda": "Forum Sport",
+   "marca": "Helly Hansen",
    "nombre": "Helly Hansen VANCOUVER INS RAIN",
    "precio": 103.48,
    "antes": 169.99,
@@ -200,21 +200,21 @@
   },
   {
    "tienda": "Forum Sport",
-   "marca": "Helly Hansen",
-   "nombre": "Helly Hansen SIRDAL INSULATOR",
-   "precio": 89.69,
-   "antes": 149.99,
-   "descuento": 40,
+   "marca": "Columbia",
+   "nombre": "Columbia INNER LIMITS INSULATED",
+   "precio": 103.69,
+   "antes": 169.99,
+   "descuento": 39,
    "frio": 0.8,
-   "agua": 0.5,
+   "agua": 1.0,
    "capucha": true,
    "talla_m": "sí",
    "talla_fuente": "listado",
-   "min_30_dias": 88.54,
-   "ref": "63450",
-   "puntos": 59.1,
-   "url": "https://www.forumsport.com/es-es/helly-hansen-chaqueta-outdoor-hombre-sirdal-insulator-jacket-63450-1001110696-p",
-   "texto": "chaqueta helly hansen sirdal muy versatil que puedes usar en multitud de actividades gracias a una combinacion de calidez y peso ligero que ofrece su aislamiento reciclado ecoloft air sr. incluye term"
+   "min_30_dias": 98.76,
+   "ref": "2174214",
+   "puntos": 59.8,
+   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-inner-limits-insulated-jacket-2174214-1001105103-p",
+   "texto": "disenada para quien sale a caminar o a hacer senderismo con tiempo frio y humedo la chaqueta impermeable insulada hombre inner limits insulated columbia combina abrigo ligero y una proteccion fiable f"
   },
   {
    "tienda": "Forum Sport",
@@ -238,29 +238,11 @@
  "siguientes": [
   {
    "tienda": "Forum Sport",
-   "marca": "Columbia",
-   "nombre": "Columbia INNER LIMITS INSULATED",
-   "precio": 107.09,
-   "antes": 169.99,
-   "descuento": 37,
-   "frio": 0.8,
-   "agua": 1.0,
-   "capucha": true,
-   "talla_m": "sí",
-   "talla_fuente": "listado",
-   "min_30_dias": 98.76,
-   "ref": "2174214",
-   "puntos": 56.7,
-   "url": "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-insulada-hombre-inner-limits-insulated-jacket-2174214-1001105103-p",
-   "texto": "disenada para quien sale a caminar o a hacer senderismo con tiempo frio y humedo la chaqueta impermeable insulada hombre inner limits insulated columbia combina abrigo ligero y una proteccion fiable f"
-  },
-  {
-   "tienda": "Forum Sport",
    "marca": "adidas",
    "nombre": "adidas TERREX MULTI DOWN",
-   "precio": 94.99,
+   "precio": 96.24,
    "antes": 149.99,
-   "descuento": 37,
+   "descuento": 36,
    "frio": 0.8,
    "agua": 0.5,
    "capucha": true,
@@ -268,7 +250,7 @@
    "talla_fuente": "listado",
    "min_30_dias": 91.34,
    "ref": "KG0019",
-   "puntos": 54.3,
+   "puntos": 53.0,
    "url": "https://www.forumsport.com/es-es/adidas-chaqueta-outdoor-hombre-mt-down-ho-j-kg0019-1001102735-p",
    "texto": "una prenda pensada para rendir de verdad cuando baja la temperatura la chaqueta outdoor hombre terrex multi down adidas combina un corte corto con capucha y una construccion ligera que acompana el mov"
   },
@@ -330,9 +312,9 @@
    "tienda": "Barrabes",
    "marca": "Helly Hansen",
    "nombre": "Chaqueta helly hansen Crew Insulator Jacket 2.0",
-   "precio": 119.95,
+   "precio": 115.78,
    "antes": 180.0,
-   "descuento": 33,
+   "descuento": 36,
    "frio": 0.8,
    "agua": 0.5,
    "capucha": false,
@@ -340,38 +322,38 @@
    "talla_fuente": "listado",
    "min_30_dias": null,
    "ref": null,
-   "puntos": 30.3,
+   "puntos": 34.6,
    "url": "https://www.barrabes.com/chaqueta-helly-hansen-crew-insulator-jacket-20/product-565757",
    "texto": "chaqueta aislante suave y comoda ideal para actividades en climas frios. tejido repelente al agua aislamiento primaloft para una calidez superior y diseno nautico clasico. . . chaqueta helly hansen cr"
   },
   {
-   "tienda": "Forum Sport",
+   "tienda": "SportsShoes",
    "marca": "adidas",
-   "nombre": "adidas TERREX PRIMALOFT HYBRID INSULATION",
+   "nombre": "adidas Terrex Multi Light Down CLIMAWARM chaqueta para hombre",
    "precio": 97.99,
    "antes": 139.99,
    "descuento": 30,
-   "frio": 0.8,
-   "agua": 0.0,
+   "frio": 1.0,
+   "agua": 0.5,
    "capucha": false,
-   "talla_m": "sí",
-   "talla_fuente": "selector",
-   "min_30_dias": 97.99,
-   "ref": "HF9287",
-   "puntos": 29.7,
-   "url": "https://www.forumsport.com/es-es/adidas-chaqueta-outdoor-hombre-terrex-primaloft-hybrid-insulation-hf9287-1000794266-p",
-   "texto": "para ti deslizarte en la pista mientras disfrutas de un paisaje blanco rodeado de naturaleza es una de las mejores sensaciones de la semana o incluso del mes. practica esqui alpino o nordico de la man"
+   "talla_m": "sin confirmar",
+   "talla_fuente": null,
+   "min_30_dias": null,
+   "ref": null,
+   "puntos": 41.2,
+   "url": "https://www.sportsshoes.com/es-es/product/adi19516/adidas-terrex-multi-light-down-climawarm-chaqueta-para-hombre",
+   "texto": "chaqueta ligera con relleno de plumon fabricada con climawarm que te mantiene caliente y seco para que puedas centrarte en la aventura. . features peso ligero . features bolsillos . features bolsillo "
   }
  ],
  "tiendas": {
   "Barrabes": {
-   "robots": 406,
+   "robots": 200,
    "listados": [
     {
      "url": "https://www.barrabes.com/chaquetas-fibra-hombre/c-13",
      "codigo": 200,
      "fichas": 60,
-     "con_precios": 48
+     "con_precios": 47
     },
     {
      "url": "https://www.barrabes.com/chaquetas-pluma-hombre/c-12",
@@ -383,13 +365,13 @@
      "url": "https://www.barrabes.com/chaquetas-esqui-hombre/c-1393",
      "codigo": 200,
      "fichas": 60,
-     "con_precios": 37
+     "con_precios": 38
     },
     {
      "url": "https://www.barrabes.com/chaquetas-impermeables-hombre/c-10",
      "codigo": 200,
      "fichas": 60,
-     "con_precios": 49
+     "con_precios": 48
     },
     {
      "url": "https://www.barrabes.com/chaquetas-montana-hombre/c-9",
@@ -399,20 +381,33 @@
     }
    ],
    "descartes": {
-    "sin abrigo": 1
+    "sin abrigo": 3,
+    "precio fuera de rango": 1
    },
    "ejemplos": [
     [
      "https://www.barrabes.com/chaqueta-the-north-face-antora-jacket/product-277728",
      "sin abrigo"
+    ],
+    [
+     "https://www.barrabes.com/chaqueta-the-north-face-sangro-jkt/product-509951",
+     "sin abrigo"
+    ],
+    [
+     "https://www.barrabes.com/chaqueta-columbia-labyrinth-loop-ii-hooded/product-615292",
+     "precio 132 €"
+    ],
+    [
+     "https://www.barrabes.com/the-north-face-m-fontanales-jkt-tnf-black/product-537197",
+     "sin abrigo"
     ]
    ],
-   "fichas_unicas": 248,
+   "fichas_unicas": 251,
    "de_mis_marcas": 73,
-   "candidatas": 13,
-   "sin_talla_en_listado": 1,
-   "validas": 12,
-   "leidas": 13,
+   "candidatas": 15,
+   "sin_talla_en_listado": 0,
+   "validas": 11,
+   "leidas": 15,
    "sin_leer": 0
   },
   "Forum Sport": {
@@ -422,70 +417,66 @@
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c",
      "codigo": 200,
      "fichas": 98,
-     "con_precios": 92,
-     "exactas": 83
+     "con_precios": 91,
+     "exactas": 84
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=2",
      "codigo": 200,
-     "fichas": 104,
-     "con_precios": 96,
-     "exactas": 88
+     "fichas": 101,
+     "con_precios": 98,
+     "exactas": 85
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=3",
      "codigo": 200,
-     "fichas": 92,
-     "con_precios": 88,
-     "exactas": 76
+     "fichas": 98,
+     "con_precios": 93,
+     "exactas": 84
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-impermeable-hombre-40334-c?page=4",
      "codigo": 200,
-     "fichas": 87,
-     "con_precios": 79,
-     "exactas": 63
+     "fichas": 108,
+     "con_precios": 91,
+     "exactas": 99
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c",
      "codigo": 200,
-     "fichas": 88,
-     "con_precios": 87,
+     "fichas": 87,
+     "con_precios": 86,
      "exactas": 71
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=2",
      "codigo": 200,
-     "fichas": 102,
-     "con_precios": 100,
-     "exactas": 88
+     "fichas": 109,
+     "con_precios": 107,
+     "exactas": 95
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=3",
      "codigo": 200,
-     "fichas": 92,
-     "con_precios": 91,
-     "exactas": 77
+     "fichas": 108,
+     "con_precios": 108,
+     "exactas": 97
     },
     {
      "url": "https://www.forumsport.com/es-es/montana/ropa-montana/ropa-montana-hombre/chaquetas-montana-hombre/chaqueta-outdoor-hombre-40332-c?page=4",
      "codigo": 200,
-     "fichas": 104,
-     "con_precios": 102,
-     "exactas": 84
+     "fichas": 119,
+     "con_precios": 108,
+     "exactas": 102
     }
    ],
    "descartes": {
-    "precio fuera de rango": 3,
-    "sin abrigo": 3
+    "precio fuera de rango": 2,
+    "sin abrigo": 5
    },
    "ejemplos": [
     [
      "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-pouring-adventure-iii-jacket-2117171-1001107731-p",
-     "precio 57 €"
-    ],
-    [
-     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-pouring-adventure-iii-jacket-2117171-1001105563-p",
      "precio 57 €"
     ],
     [
@@ -503,15 +494,23 @@
     [
      "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-pouring-adventure-iii-jacket-2117171-1001056710-p",
      "precio 57 €"
+    ],
+    [
+     "https://www.forumsport.com/es-es/columbia-chaqueta-impermeable-hombre-inner-limits-iii-jacket-2071215-1001105305-p",
+     "sin abrigo"
+    ],
+    [
+     "https://www.forumsport.com/es-es/helly-hansen-chaqueta-impermeable-hombre-loke-jacket-63396-1001117378-p",
+     "sin abrigo"
     ]
    ],
-   "fichas_unicas": 526,
-   "de_mis_marcas": 196,
-   "candidatas": 72,
+   "fichas_unicas": 578,
+   "de_mis_marcas": 204,
+   "candidatas": 59,
    "sin_talla_en_listado": 23,
-   "validas": 34,
+   "validas": 33,
    "leidas": 40,
-   "sin_leer": 32
+   "sin_leer": 19
   },
   "Nike": {
    "robots": 200,
@@ -573,131 +572,11 @@
    "sin_leer": 0
   },
   "Hardloop": {
-   "robots": 200,
-   "listados": [
-    {
-     "url": "https://www.hardloop.es/productos/2326-columbia-rabejas",
-     "codigo": 200,
-     "fichas": 52,
-     "con_precios": 52
-    },
-    {
-     "url": "https://www.hardloop.es/productos/2326-columbia-rabejas?p=2",
-     "codigo": 200,
-     "fichas": 51,
-     "con_precios": 50
-    },
-    {
-     "url": "https://www.hardloop.es/productos/2326-columbia-rabejas?p=3",
-     "codigo": 200,
-     "fichas": 51,
-     "con_precios": 51
-    },
-    {
-     "url": "https://www.hardloop.es/productos/3595-helly-hansen-rebajas",
-     "codigo": 200,
-     "fichas": 46,
-     "con_precios": 46
-    },
-    {
-     "url": "https://www.hardloop.es/productos/3595-helly-hansen-rebajas?p=2",
-     "codigo": 200,
-     "fichas": 45,
-     "con_precios": 45
-    },
-    {
-     "url": "https://www.hardloop.es/productos/3595-helly-hansen-rebajas?p=3",
-     "codigo": 200,
-     "fichas": 54,
-     "con_precios": 54
-    },
-    {
-     "url": "https://www.hardloop.es/outlet/7902-parkas-ofertas",
-     "codigo": 200,
-     "fichas": 40,
-     "con_precios": 40
-    },
-    {
-     "url": "https://www.hardloop.es/outlet/7901-chaquetas-dobles-ofertas",
-     "codigo": 200,
-     "fichas": 46,
-     "con_precios": 46
-    },
-    {
-     "url": "https://www.hardloop.es/outlet/7903-chaquetas-plumas-sinteticas-ofertas",
-     "codigo": 200,
-     "fichas": 43,
-     "con_precios": 43
-    },
-    {
-     "url": "https://www.hardloop.es/outlet/7905-chaquetas-esqui-ofertas",
-     "codigo": 200,
-     "fichas": 45,
-     "con_precios": 45
-    }
-   ],
-   "descartes": {
-    "sin talla M": 13,
-    "sin abrigo": 3
-   },
-   "ejemplos": [
-    [
-     "https://www.hardloop.es/producto/69776-columbia-labyrinth-loop-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/71982-columbia-puffect-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/86427-columbia-pike-lake-novelty-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/59857-helly-hansen-sirdal-insulated-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/26607-helly-hansen-lifaloft-insulator-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/69793-columbia-powder-lite-ii-hooded-jacket-chaqueta-de-fibra-sintetica-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/55447-columbia-pike-lake-ii-hooded-jacket-chaqueta-de-plumas-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/100673-columbia-trailborne-25l-shell-jacket-chaqueta-impermeable-hombre",
-     "sin abrigo"
-    ],
-    [
-     "https://www.hardloop.es/producto/20534-columbia-challenger-pullover-chaqueta-impermeable-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/57500-columbia-watertight-ii-jacket-chaqueta-impermeable-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/59345-columbia-ampli-dry-ii-shell-chaqueta-impermeable-hombre",
-     "sin talla M"
-    ],
-    [
-     "https://www.hardloop.es/producto/69799-columbia-pouring-adventure-iii-jacket-chaqueta-impermeable-hombre",
-     "sin abrigo"
-    ]
-   ],
-   "fichas_unicas": 397,
-   "de_mis_marcas": 78,
-   "candidatas": 4,
-   "sin_talla_en_listado": 0,
-   "por_recomendadas": 17,
-   "validas": 5,
-   "leidas": 21,
-   "sin_leer": 0
+   "robots": null,
+   "listados": [],
+   "descartes": {},
+   "ejemplos": [],
+   "error": "robots.txt no responde"
   },
   "Atmosfera Sport": {
    "robots": 200,
@@ -705,55 +584,40 @@
     {
      "url": "https://www.atmosferasport.es/chaqueta-the-north-face-outlet-hombre-3211",
      "codigo": 200,
-     "fichas": 13,
-     "con_precios": 13
+     "fichas": 0,
+     "con_precios": 0,
+     "texto": "Un momento… Espere mientras se verifica su solicitud…"
     },
     {
      "url": "https://www.atmosferasport.es/outlet-chaquetas-esqui-y-snow-hombre-3711",
      "codigo": 200,
-     "fichas": 48,
-     "con_precios": 46
+     "fichas": 0,
+     "con_precios": 0,
+     "texto": "Un momento… Espere mientras se verifica su solicitud…"
     },
     {
      "url": "https://www.atmosferasport.es/outlet-plumas-hombre-3709",
      "codigo": 200,
-     "fichas": 48,
-     "con_precios": 46
+     "fichas": 0,
+     "con_precios": 0,
+     "texto": "Un momento… Espere mientras se verifica su solicitud…"
     },
     {
      "url": "https://www.atmosferasport.es/outlet-abrigos-hombre-3706",
      "codigo": 200,
-     "fichas": 48,
-     "con_precios": 46
+     "fichas": 0,
+     "con_precios": 0,
+     "texto": "Un momento… Espere mientras se verifica su solicitud…"
     }
    ],
-   "descartes": {
-    "sin talla M": 4
-   },
-   "ejemplos": [
-    [
-     "https://www.atmosferasport.es/the-north-face/chaqueta-de-esqui-the-north-face-descendant-azul-hombre-177592.html",
-     "sin talla M"
-    ],
-    [
-     "https://www.atmosferasport.es/columbia/chaqueta-de-esqui-y-snow-columbia-last-tracks-ii-hombre-azul-158439.html",
-     "sin talla M"
-    ],
-    [
-     "https://www.atmosferasport.es/helly-hansen/chaqueta-de-esqui-y-snow-helly-hansen-gravity-hombre-rojo-118730.html",
-     "sin talla M"
-    ],
-    [
-     "https://www.atmosferasport.es/moda-deportiva-para-hombre/chaqueta-de-snow-the-north-face-build-up-hombre-negro-119269.html",
-     "sin talla M"
-    ]
-   ],
-   "fichas_unicas": 88,
-   "de_mis_marcas": 26,
-   "candidatas": 5,
+   "descartes": {},
+   "ejemplos": [],
+   "fichas_unicas": 0,
+   "de_mis_marcas": 0,
+   "candidatas": 0,
    "sin_talla_en_listado": 0,
-   "validas": 1,
-   "leidas": 5,
+   "validas": 0,
+   "leidas": 0,
    "sin_leer": 0
   },
   "Bergfreunde": {
@@ -844,18 +708,18 @@
      "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets?nxtPurl=EUR/mens/clothing/jackets&page=3",
      "codigo": 200,
      "fichas": 72,
-     "con_precios": 63
+     "con_precios": 65
     },
     {
      "url": "https://www.sportsshoes.com/es-es/products/mens/clothing/jackets?nxtPurl=EUR/mens/clothing/jackets&page=4",
      "codigo": 200,
      "fichas": 72,
-     "con_precios": 64
+     "con_precios": 63
     }
    ],
    "descartes": {
     "sin talla M": 7,
-    "sin abrigo": 2
+    "sin abrigo": 3
    },
    "ejemplos": [
     [
@@ -871,16 +735,16 @@
      "sin talla M"
     ],
     [
-     "https://www.sportsshoes.com/es-es/product/tnf1370/the-north-face-vertical-thermal-full-zip-chaqueta-con-capucha",
-     "sin abrigo"
-    ],
-    [
      "https://www.sportsshoes.com/es-es/product/tnf1551/the-north-face-aconcagua-3-chaqueta-de-plumn-para-hombre",
      "sin talla M"
     ],
     [
      "https://www.sportsshoes.com/es-es/product/tnf1856/the-north-face-yumiori-off-peak-chaqueta-para-hombre",
      "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/adi19219/adidas-terrex-xperior-clima365-light-windweave-chaqueta-para-hombre---aw26",
+     "sin abrigo"
     ],
     [
      "https://www.sportsshoes.com/es-es/product/tnf1931/the-north-face-lightning-zip-in-chaqueta-impermeable-para-hombre",
@@ -893,14 +757,18 @@
     [
      "https://www.sportsshoes.com/es-es/product/tnf1944/the-north-face-hike-utility-hombre-chaqueta-cortaviento",
      "sin talla M"
+    ],
+    [
+     "https://www.sportsshoes.com/es-es/product/adi18733/adidas-chaqueta-adidas-terrex-xperior-clima365-light-windweave-para-hombre---aw26",
+     "sin abrigo"
     ]
    ],
    "fichas_unicas": 288,
-   "de_mis_marcas": 45,
-   "candidatas": 12,
+   "de_mis_marcas": 49,
+   "candidatas": 14,
    "sin_talla_en_listado": 0,
-   "validas": 3,
-   "leidas": 12,
+   "validas": 4,
+   "leidas": 14,
    "sin_leer": 0
   }
  }
