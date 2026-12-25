@@ -1,5 +1,5 @@
 {
- "last_run": "2026-12-25T09:10:02.062045+00:00",
+ "last_run": "2026-12-25T16:40:21.984348+00:00",
  "seen": {
   "17134423": {
    "price": 475.0,
@@ -17,6 +17,6 @@
    "name": "Sebarozvojove centrum vedy a umenia s ubytovanim"
   }
  },
- "run_cost": 0.0082,
+ "run_cost": 0.0088,
  "notified": {}
 }
