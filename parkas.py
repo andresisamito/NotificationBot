@@ -39,7 +39,8 @@ SHOPS = {
     "Forum Sport": {
         "listados": [FORUM + c + p for c in ("chaqueta-impermeable-hombre-40334-c", "chaqueta-outdoor-hombre-40332-c")
                      for p in ("", "?page=2", "?page=3", "?page=4")],
-        "ficha": r"(?:https://www\.forumsport\.com)?/es-es/[\w%.\-]+-\d{6,}-p(?![\w\-])", "id": r"-(\d{6,})-p$", "max": 75},
+        "ficha": r"(?:https://www\.forumsport\.com)?/es-es/[\w%.\-]+-\d{6,}-p(?![\w\-])", "id": r"-(\d{6,})-p$", "max": 75,
+        "selector_sin_stock": True},    # la ficha lista todas las tallas; las agotadas solo se ven en el navegador
     "Nike": {
         "listados": ["https://www.nike.com/es/w/hombre-ofertas-chaquetas-y-chalecos-3yaepz50r7yznik1"],
         "ficha": r"(?:https://www\.nike\.com)?/es/t/[\w%.\-]+/[A-Z0-9]{6}-\d{3}", "max": 12, "marca": "Nike"},
@@ -333,7 +334,7 @@ def html_sizes(text):
     return out, False
 
 
-def size_status(text, offers, item):
+def size_status(text, offers, item, blind=False):
     """(sí / no / sin confirmar, de dónde sale). Ante la duda, no la da por disponible."""
     sized = {}
     for o in offers:
@@ -344,6 +345,8 @@ def size_status(text, offers, item):
     if item["exacto"]:
         return ("sí" if SIZE in item["tallas"] else "no"), "listado"
     found, select = html_sizes(text)
+    if select and blind and not any(bad for _, bad, _ in found):
+        return ("sin confirmar" if any(z == SIZE for z, _, _ in found) else "no"), "selector"
     if select:
         mine = [bad for z, bad, _ in found if z == SIZE]
         return ("sí" if mine and not all(mine) else "no"), "selector"
@@ -362,6 +365,14 @@ def size_status(text, offers, item):
     if mine and any(b for _, b, _ in found):      # la página marca las agotadas y la M no lo está
         return "sí", "html"
     return "sin confirmar", None
+
+
+def color_price(vis, item):
+    """(precio, origen) del color de esta ficha en Forum Sport, cuyos datos estructurados dan el del color más barato."""
+    m = re.search(rf"{NUM}\s?€[^\d€]{{0,40}}?precio menor (?:de los )?[úu]ltimos 30 d[ií]as", vis, re.I)
+    if m:
+        return number(m.group(1)), "ficha"
+    return (item["pares"][0][0], "listado") if item["exacto"] and item["pares"] else (None, None)
 
 
 def old_price(text, vis, price, hints):
@@ -430,13 +441,16 @@ def read_product(item, shop_name, shop, text):
     live = [o for o in offers if o[2] is not False and o[1]]
     mine = [o for o in live if o[0] == SIZE] or live
     best = min(mine, key=lambda o: o[1]) if mine else None
-    if best:
-        price = best[1]
+    price, origin = color_price(vis, item)
+    if price:
+        best = None
+    elif best:
+        price, origin = best[1], "datos"
     else:                               # sin datos estructurados: primer precio tras el título
         i = max(0, vis.find(name[-25:]))
         i = vis.find("Precio actual", i) if "Precio actual" in vis[i:] else i
         m = PRICE.search(vis, i)
-        price = number(m.group(1) or m.group(2)) if m else None
+        price, origin = number(m.group(1) or m.group(2)) if m else None, "texto"
     if not price:
         return None, "sin precio"
     old = (best[5] if best and best[5] and best[5] > price else None) or old_price(text, vis, price, item["pares"])
@@ -445,7 +459,7 @@ def read_product(item, shop_name, shop, text):
     disc = discount(price, old)
     if disc < MIN_DISCOUNT:
         return None, f"descuento {disc} %"
-    size, source = size_status(text, offers, item)
+    size, source = size_status(text, offers, item, shop.get("selector_sin_stock"))
     if size == "no":
         return None, "sin talla M"
     desc = str(main.get("description") or "")
@@ -457,7 +471,7 @@ def read_product(item, shop_name, shop, text):
         return None, "sin abrigo"
     low = re.search(rf"menor (?:de los )?[úu]ltimos 30 d[ií]as:?\s*{NUM}\s?€", vis, re.I)
     ref = re.match(r"[A-Z0-9]{5,}", str(main.get("mpn") or "").upper())
-    return {"tienda": shop_name, "marca": brand, "nombre": short_name(name, brand), "precio": price, "antes": old,
+    return {"tienda": shop_name, "marca": brand, "nombre": short_name(name, brand), "precio": price, "precio_fuente": origin, "antes": old,
             "descuento": disc, "frio": cold, "agua": dry, "capucha": hood, "talla_m": size, "talla_fuente": source,
             "min_30_dias": number(low.group(1)) if low else None, "ref": ref.group(0) if ref else None,
             "puntos": score(price, disc, cold, dry, hood), "url": url, "texto": norm(desc)[:200]}, None
@@ -559,14 +573,14 @@ def key_of(d):
 
 
 def models(deals):
-    """Mejor oferta de cada modelo, de más a menos puntos; primero las que tienen la talla confirmada."""
+    """Mejor oferta de cada modelo (antes la que tiene la talla confirmada), de más a menos puntos."""
     seen, out = set(), []
     for d in sorted(deals, key=lambda d: (d["talla_m"] != "sí", -d["puntos"], d["precio"])):
         keys = model_keys(d)
         if not keys & seen:
             out.append(d)
         seen |= keys
-    return out
+    return sorted(out, key=lambda d: (-d["puntos"], d["precio"]))
 
 
 def sent(d, history):
@@ -619,9 +633,12 @@ def title(d):
 
 def card(n, d, history):
     old = history.get(sent(d, history) or "")
-    tag = " <b>NEW</b>" if not old else ""
+    tags = ["NEW"] if not old else []
     if old and old["precio"] - d["precio"] >= .5:
-        tag = f" <b>Bajó {euros(old['precio'] - d['precio'])}</b>"
+        tags.append(f"Bajó {euros(old['precio'] - d['precio'])}")
+    if d.get("min_30_dias") and d["precio"] <= d["min_30_dias"] + .005:     # solo si la tienda publica ese mínimo
+        tags.append("Mínimo 30 días")
+    tag = f" <b>{' · '.join(tags)}</b>" if tags else ""
     facts = [{1.0: "impermeable", .5: "semi impermeable"}.get(d["agua"], "sin dato de lluvia"),
              "plumón" if d["frio"] == 1 else "aislada" if d["frio"] >= .8 else "forro ligero" if d["frio"] >= .4 else "abrigo sin confirmar",
              "con capucha" if d["capucha"] else "sin capucha"]
