@@ -1,5 +1,6 @@
-"""Alerta de parkas: lee siete tiendas, filtra, puntúa y envía por Telegram un top 10 al día. Solo stdlib.
-No usa Apify. La última lista enviada queda en state_parkas.json para marcar NEW y bajadas de precio.
+"""Alerta de parkas: lee siete tiendas, filtra, puntúa y envía por Telegram una lista al día. Solo stdlib.
+No usa Apify. Cada mensaje lleva 5 fijas (las mejores ya enviadas) y hasta 5 nunca vistas; todo lo enviado
+queda en state_parkas.json (historial) para que NEW y las bajadas de precio sean fiables.
 Respeta robots.txt, se identifica como bot y no insiste donde lo bloquean."""
 import gzip, html, json, os, re, time, unicodedata, urllib.error, urllib.parse, urllib.request, zlib
 from collections import Counter
@@ -17,7 +18,7 @@ PAUSE_S, MAX_SECONDS = 3, 12 * 60     # pausa entre lecturas de una misma tienda
 
 # Reglas acordadas
 MIN_PRICE, MAX_PRICE, MIN_DISCOUNT = 60, 130, 30
-SIZE, TOP, MAX_PER_BRAND = "M", 10, 5
+SIZE, FIXED, NEW, MAX_PER_BRAND = "M", 5, 5, 5      # fijas, nuevas y tope por marca en cada mensaje
 MIN_COLD = 0.3                       # sin abrigo no entra
 WEIGHTS = {"precio": .30, "descuento": .25, "frio": .20, "agua": .15, "capucha": .10}
 BRANDS = {"The North Face": r"the north face|\btnf\b", "Columbia": r"\bcolumbia\b", "Helly Hansen": r"helly hansen",
@@ -38,7 +39,7 @@ SHOPS = {
     "Forum Sport": {
         "listados": [FORUM + c + p for c in ("chaqueta-impermeable-hombre-40334-c", "chaqueta-outdoor-hombre-40332-c")
                      for p in ("", "?page=2", "?page=3", "?page=4")],
-        "ficha": r"(?:https://www\.forumsport\.com)?/es-es/[\w%.\-]+-\d{6,}-p(?![\w\-])", "id": r"-(\d{6,})-p$", "max": 40},
+        "ficha": r"(?:https://www\.forumsport\.com)?/es-es/[\w%.\-]+-\d{6,}-p(?![\w\-])", "id": r"-(\d{6,})-p$", "max": 75},
     "Nike": {
         "listados": ["https://www.nike.com/es/w/hombre-ofertas-chaquetas-y-chalecos-3yaepz50r7yznik1"],
         "ficha": r"(?:https://www\.nike\.com)?/es/t/[\w%.\-]+/[A-Z0-9]{6}-\d{3}", "max": 12, "marca": "Nike"},
@@ -552,18 +553,55 @@ def model_keys(d):
     return keys | ({(d["marca"], "ref", d["ref"])} if d.get("ref") else set())
 
 
-def pick(deals):
-    """Mejor oferta por modelo; primero talla M confirmada; máximo 5 por marca."""
-    order, seen, per_brand, out = sorted(deals, key=lambda d: (d["talla_m"] != "sí", -d["puntos"], d["precio"])), set(), Counter(), []
-    for d in order:
+def key_of(d):
+    """Mismo modelo aunque cambie de color o de tienda."""
+    return norm(d["marca"]) + " " + " ".join([w for w in norm(d["nombre"]).split() if w not in FILLER][:2])
+
+
+def models(deals):
+    """Mejor oferta de cada modelo, de más a menos puntos; primero las que tienen la talla confirmada."""
+    seen, out = set(), []
+    for d in sorted(deals, key=lambda d: (d["talla_m"] != "sí", -d["puntos"], d["precio"])):
         keys = model_keys(d)
-        if keys & seen:
-            continue
-        seen |= keys
-        if per_brand[d["marca"]] < MAX_PER_BRAND:
-            per_brand[d["marca"]] += 1
+        if not keys & seen:
             out.append(d)
-    return out[:TOP], out[TOP:TOP + 15]
+        seen |= keys
+    return out
+
+
+def sent(d, history):
+    """Clave del historial si este modelo ya se envió alguna vez (por nombre o por referencia del fabricante)."""
+    k = key_of(d)
+    return k if k in history else next((h for h, v in history.items() if d.get("ref") and v.get("ref") == d["ref"]), None)
+
+
+def choose(deals, history):
+    """(nuevas, fijas, resto): lo mejor nunca enviado y lo mejor ya enviado, con tope por marca en el mensaje."""
+    every, per_brand = models(deals), Counter()
+
+    def take(pool, limit):
+        out = []
+        for d in pool:
+            if len(out) < limit and per_brand[d["marca"]] < MAX_PER_BRAND:
+                per_brand[d["marca"]] += 1
+                out.append(d)
+        return out
+
+    fixed = take([d for d in every if sent(d, history)], FIXED)
+    new = take([d for d in every if not sent(d, history)], NEW if history else NEW + FIXED)
+    return new, fixed, [d for d in every if d not in new and d not in fixed]
+
+
+def past(prev):
+    """Historial guardado; la primera vez se arma con la última lista y lo enviado del 23 al 26 de diciembre."""
+    if prev.get("historial"):
+        return prev["historial"]
+    refs = {d["url"]: d.get("ref") for d in prev.get("top") or []}
+    history = {x["clave"]: {"precio": x["precio"], "url": x["url"], "ref": refs.get(x["url"])} for x in prev.get("lista") or []}
+    if history:
+        history.setdefault("helly hansen vancouver rain", {"precio": 103.48, "ref": "54484"})
+        history.setdefault("adidas multi hybrid", {"precio": 76.99})
+    return history
 
 
 # ---------- Mensaje ----------
@@ -579,26 +617,30 @@ def title(d):
     return f"{d['marca']} {t.strip(' -–,')}"
 
 
-def message(top, last, today, failed):
-    prev_url = {x["url"]: x["precio"] for x in last}
-    prev_key = {x["clave"]: x["precio"] for x in last}
-    lines = [f"<b>Parkas: top {len(top)} del {today:%d/%m}</b>", f"Talla {SIZE} · {MIN_PRICE}-{MAX_PRICE} € · desde -{MIN_DISCOUNT} %"]
-    if len(top) < TOP:
-        lines.append(f"Hoy solo {len(top)} cumplen las reglas." if top else "Hoy ninguna cumple las reglas.")
-    for n, d in enumerate(top, 1):
-        before, tag = prev_url.get(d["url"], prev_key.get(key_of(d))), ""
-        if last and before is None:
-            tag = " <b>NEW</b>"
-        elif before and before - d["precio"] >= .5:
-            tag = f" <b>Bajó {euros(before - d['precio'])}</b>"
-        facts = [{1.0: "impermeable", .5: "semi impermeable"}.get(d["agua"], "sin dato de lluvia"),
-                 "plumón" if d["frio"] == 1 else "aislada" if d["frio"] >= .8 else "forro ligero" if d["frio"] >= .4 else "abrigo sin confirmar",
-                 "con capucha" if d["capucha"] else "sin capucha"]
-        if d["talla_m"] != "sí":
-            facts.append(f"confirmar talla {SIZE}")
-        lines += ["", f"{n}. <a href=\"{html.escape(d['url'], quote=True)}\">{html.escape(title(d))}</a>{tag}",
-                  f"<b>{euros(d['precio'])}</b> (-{d['descuento']} %, antes {euros(d['antes'])})",
-                  f"{', '.join(facts)} · {html.escape(d['tienda'])}"]
+def card(n, d, history):
+    old = history.get(sent(d, history) or "")
+    tag = " <b>NEW</b>" if not old else ""
+    if old and old["precio"] - d["precio"] >= .5:
+        tag = f" <b>Bajó {euros(old['precio'] - d['precio'])}</b>"
+    facts = [{1.0: "impermeable", .5: "semi impermeable"}.get(d["agua"], "sin dato de lluvia"),
+             "plumón" if d["frio"] == 1 else "aislada" if d["frio"] >= .8 else "forro ligero" if d["frio"] >= .4 else "abrigo sin confirmar",
+             "con capucha" if d["capucha"] else "sin capucha"]
+    if d["talla_m"] != "sí":
+        facts.append(f"confirmar talla {SIZE}")
+    return ["", f"{n}. <a href=\"{html.escape(d['url'], quote=True)}\">{html.escape(title(d))}</a>{tag}",
+            f"<b>{euros(d['precio'])}</b> (-{d['descuento']} %, antes {euros(d['antes'])})",
+            f"{', '.join(facts)} · {html.escape(d['tienda'])}"]
+
+
+def message(new, fixed, history, today, failed):
+    lines = [f"<b>Parkas del {today:%d/%m}</b>", f"Talla {SIZE} · {MIN_PRICE}-{MAX_PRICE} € · desde -{MIN_DISCOUNT} %", "",
+             f"<b>Nunca vistas ({len(new)})</b>" if new else "Hoy no hay modelos nuevos."]
+    for n, d in enumerate(new, 1):
+        lines += card(n, d, history)
+    if fixed:
+        lines += ["", f"<b>Siguen entre las mejores ({len(fixed)})</b>"]
+    for n, d in enumerate(fixed, len(new) + 1):
+        lines += card(n, d, history)
     if failed:
         lines += ["", "Sin respuesta hoy: " + ", ".join(failed)]
     return "\n".join(lines)
@@ -616,11 +658,6 @@ def telegram(text):
         raise SystemExit(f"Telegram no responde: {type(e).__name__}") from None
     if not ok:
         raise SystemExit("Telegram no aceptó el mensaje")
-
-
-def key_of(d):
-    """Mismo modelo aunque cambie de color o de tienda."""
-    return norm(d["marca"]) + " " + " ".join([w for w in norm(d["nombre"]).split() if w not in FILLER][:2])
 
 
 # ---------- Principal ----------
@@ -650,14 +687,20 @@ def main():
     failed = [n for n, i in shops.items() if not i.get("fichas_unicas")]
     if len(failed) == len(SHOPS):
         raise SystemExit("Ninguna tienda respondió; no se envía la lista.")
-    top, rest = pick(deals)
-    text = message(top, prev.get("lista") or [], today, failed)
+    history = past(prev)
+    new, fixed, rest = choose(deals, history)
+    text = message(new, fixed, history, today, failed)
     print("\n" + html.unescape(re.sub(r"<[^>]+>", "", text)))
+    print(f"\nModelos válidos: {len(new) + len(fixed) + len(rest)} | enviados alguna vez: {len(history) + len(new)} | "
+          f"nuevos en espera: {sum(not sent(d, history) for d in rest)}")
     telegram(text)
+    for d in new + fixed:
+        k = sent(d, history) or key_of(d)
+        first = history.get(k, {}).get("primera") or f"{today:%Y-%m-%d}"
+        history[k] = {"precio": d["precio"], "url": d["url"], "ref": d.get("ref"), "primera": first, "ultima": f"{today:%Y-%m-%d}"}
     with open(STATE_FILE, "w") as f:
-        json.dump({"enviado": f"{today:%Y-%m-%d}", "fecha": datetime.now(timezone.utc).isoformat(),
-                   "lista": [{"url": d["url"], "clave": key_of(d), "precio": d["precio"]} for d in top],
-                   "top": top, "siguientes": rest, "tiendas": shops}, f, ensure_ascii=False, indent=1)
+        json.dump({"enviado": f"{today:%Y-%m-%d}", "fecha": datetime.now(timezone.utc).isoformat(), "historial": history,
+                   "nuevas": new, "fijas": fixed, "siguientes": rest[:30], "tiendas": shops}, f, ensure_ascii=False, indent=1)
 
 
 if __name__ == "__main__":
